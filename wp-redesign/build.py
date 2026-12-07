@@ -277,12 +277,12 @@ def book_section():
 # ---------- ABOUT ----------
 def about():
     TU = 'https://thankgodproperties.com/wp-content/uploads/'
-    team = [('Samuel ThankGod Uchena', 'Chief Executive Officer', TU+'2024/03/DSC_6347-removebg-preview.png', True),
-            ('Onyinyechi Wilson', 'Admin', TU+'2024/04/14-e1712610923867.png', False),
-            ('Oluchi Love Ibe', 'Secretary / Accountant', TU+'2024/04/15-1-e1712611468816.png', False),
-            ('Adebayo Williams', 'Logistics Officer', TU+'2024/04/12-e1712611127657.png', False),
-            ('Dupe Precious Adewusi', 'Marketing Officer', TU+'2024/04/13-e1712611093292.png', False)]
-    people = ''.join(f'<figure class="tg-person tg-reveal{" tg-person--cut" if cut else ""}"><div class="ph"><img src="{u}" alt="{n}, {r} at ThankGod Properties" loading="lazy"></div><figcaption><b>{n}</b><span>{r}</span></figcaption></figure>' for n, r, u, cut in team)
+    team = [('Samuel ThankGod Uchena', 'Chief Executive Officer', TU+'2026/12/team-samuel-thankgod-uchena.webp', True),
+            ('Onyinyechi Wilson', 'Admin', TU+'2026/12/team-onyinyechi-wilson.webp', False),
+            ('Oluchi Love Ibe', 'Secretary / Accountant', TU+'2026/12/team-oluchi-love-ibe.webp', False),
+            ('Adebayo Williams', 'Logistics Officer', TU+'2026/12/team-adebayo-williams.webp', False),
+            ('Dupe Precious Adewusi', 'Marketing Officer', TU+'2026/12/team-dupe-precious-adewusi.webp', False)]
+    people = ''.join(f'<figure class="tg-person tg-reveal{" tg-person--cut" if cut else ""}"><div class="ph"><img src="{u}" alt="{n}, {r} at ThankGod Properties" loading="lazy" width="600" height="580"></div><figcaption><b>{n}</b><span>{r}</span></figcaption></figure>' for n, r, u, cut in team)
     vals = [('target', 'Our mission', 'To be the leading real estate investment company in the world that helps families and organizations create predictable and sustainable wealth through strategic real estate investment globally.'),
             ('eye', 'Our vision', 'To help families and organizations create predictable and sustainable wealth through real estate investment.'),
             ('heart', 'Our promise', 'We strive to impact meaningfully in the real estate sector by meeting and exceeding the expectations of our esteemed clients.')]
