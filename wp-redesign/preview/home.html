@@ -466,7 +466,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
 /* Grid items must be allowed to shrink below their content (stops sideways overflow on phones) */
 .tg-book>*,.tg-split>*,.tg-sel>*,.tg-hero__grid>*,.tg-band>*,.tg-grid>*,.tg-form>*,.tg-formcard,.tg-sum{min-width:0}
 .tg-book .tg-tabs{max-width:100%}
-html,body{overflow-x:clip}
+body:has(.tg-header),body:has(.tg-header) html{overflow-x:clip}
 /* Beat Elementor's lazy-background rule (background-image:none!important) regardless of container classes */
 .tg-band:not(#tg-x){background-image:linear-gradient(135deg,#000040 0%,#0B0B5C 60%,#1A1470 100%)!important;background-color:#000040!important}
 .tg-band:not(#tg-x)::before{background-image:radial-gradient(circle,rgba(204,153,51,.35),transparent 65%)!important}
