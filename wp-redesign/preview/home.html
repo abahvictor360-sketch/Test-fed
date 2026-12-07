@@ -361,6 +361,34 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
 @media (max-width:782px){.admin-bar .tg-header{top:46px}}
 .tg-hero2{margin-top:0;padding-top:96px}
 @media (max-width:1024px){.tg-hero2{padding-top:0}}
+/* Remove Astra/Elementor wrapper spacing around embedded header/footer templates (caused a gap under the menu) */
+.elementor-shortcode > .elementor,.elementor-widget-shortcode .elementor-shortcode > .elementor.ast-article-single,
+.ast-separate-container .elementor-shortcode > .elementor{padding:0!important;margin:0!important;background:transparent!important;box-shadow:none!important;border:0!important}
+.e-con:has(.tg-header){min-height:0!important;height:0;padding:0!important;overflow:visible}
+.elementor-widget-shortcode:has(.tg-header),.elementor-widget-shortcode:has(.tg-footer){margin:0!important}
+/* Hero photo: vivid sky to the very top, lighter fade */
+.tg-hero2__bg{top:0;bottom:56px}
+.tg-hero2__bg img{object-position:center 55%}
+.tg-hero2__bg::after{background:linear-gradient(90deg,var(--tg-cream) 0%,rgba(246,242,234,.9) 12%,rgba(246,242,234,.4) 26%,rgba(246,242,234,0) 42%),linear-gradient(0deg,rgba(0,0,40,.16),rgba(0,0,40,0) 35%)}
+@media (max-width:1024px){.tg-hero2__bg::after{background:linear-gradient(0deg,var(--tg-cream) 0%,rgba(246,242,234,.55) 20%,rgba(246,242,234,0) 45%)}}
+/* Guard against theme/plugin heading styles (some force uppercase) */
+.tg h1,.tg h2,.tg h3,.tg h4,.tg .tg-h1,.tg .tg-h2,.tg .tg-h3{text-transform:none!important;font-family:var(--tg-serif)!important;letter-spacing:-.02em!important;font-weight:500!important}
+.tg p,.tg li,.tg a,.tg span,.tg label,.tg button,.tg input,.tg select,.tg textarea{font-family:var(--tg-sans)}
+.tg .tg-eyebrow,.tg .tg-pill,.tg .tg-card__tag,.tg-footer h4{font-family:var(--tg-sans)!important}
+.tg .tg-footer h4,.tg-footer h4{font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+.tg-sum__price,.tg-stat b,.tg-quote,.tg-person b,.tg-opt .t b,.tg-chip b{font-family:var(--tg-serif)!important}
+/* Beat Elementor's ".elementor a{box-shadow:none}" and lazy-background rules for our components */
+.tg a.tg-btn--ghost,.elementor .tg a.tg-btn--ghost{box-shadow:inset 0 0 0 1.5px var(--tg-line)}
+.tg a.tg-btn--ghost:hover,.elementor .tg a.tg-btn--ghost:hover{box-shadow:inset 0 0 0 1.5px var(--tg-navy)}
+.tg a.tg-btn--glass,.elementor .tg a.tg-btn--glass{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.elementor .tg a.tg-btn--navy:hover{box-shadow:0 12px 30px -12px rgba(0,0,64,.6)}
+.elementor .tg a.tg-feat,.elementor .tg a.tg-cta{box-shadow:none}
+.e-con .tg .tg-band,.e-con .tg-band{background-image:linear-gradient(135deg,#000040 0%,#0B0B5C 60%,#1A1470 100%)!important}
+.e-con .tg-hero2__bg::after{background-image:linear-gradient(90deg,var(--tg-cream) 0%,rgba(246,242,234,.9) 12%,rgba(246,242,234,.4) 26%,rgba(246,242,234,0) 42%),linear-gradient(0deg,rgba(0,0,40,.16),rgba(0,0,40,0) 35%)!important}
+@media (max-width:1024px){.e-con .tg-hero2__bg::after{background-image:linear-gradient(0deg,var(--tg-cream) 0%,rgba(246,242,234,.55) 20%,rgba(246,242,234,0) 45%)!important}}
+.e-con .tg-phero::after{background-image:linear-gradient(180deg,rgba(0,0,40,.25) 0%,rgba(0,0,40,.35) 40%,rgba(0,0,40,.88) 100%)!important}
+.e-con .tg-cta::after{background-image:linear-gradient(90deg,rgba(0,0,40,.92) 0%,rgba(0,0,40,.6) 55%,rgba(0,0,40,.1) 100%)!important}
+.e-con .tg-band::before{background-image:radial-gradient(circle,rgba(204,153,51,.35),transparent 65%)!important}
 </style></head><body><div class="tg tg-header">
 <nav class="tg-nav tg-glass" aria-label="Main">
   <a class="tg-nav__logo" href="https://thankgodproperties.com/" aria-label="ThankGod Properties home"><img src="/tmp/claude-0/s/836838305031/scratchpad/logo1386.png" alt="ThankGod Properties Limited" width="776" height="163"></a>
@@ -383,7 +411,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
   <a class="tg-btn tg-btn--navy" style="margin-top:8px;justify-content:center;color:#fff" href="https://thankgodproperties.com/inspection/">Book inspection</a>
 </div>
 </div><section class="tg tg-hero2">
-<div class="tg-hero2__bg" aria-hidden="true"><img src="../../wp-assets/tg-night-villa-lights.webp" alt="" fetchpriority="high" width="735" height="588"></div>
+<div class="tg-hero2__bg" aria-hidden="true"><img src="../../wp-assets/tg-black-white-palms.webp" alt="" fetchpriority="high" width="736" height="736"></div>
 <svg class="tg-hero2__arc" viewBox="0 0 200 600" aria-hidden="true"><path d="M180 0 C 20 160, 20 440, 180 600" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
 <div class="tg-wrap tg-hero2__in">
  <div class="tg-hero2__copy">

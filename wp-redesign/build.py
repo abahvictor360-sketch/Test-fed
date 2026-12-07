@@ -184,7 +184,7 @@ def home():
     locs = ['Etche', 'Ipo / Abara', 'Eliozu', 'Rumuekini', 'Aluu', 'Isiokpo', 'Igwuruta']
     lo_opts = ''.join(f'<option value="{l.lower().replace(" / ","/")}">{l}</option>' for l in locs)
     s.append(f'''<section class="tg tg-hero2">
-<div class="tg-hero2__bg" aria-hidden="true"><img src="{img('tg-night-villa-lights')}" alt="" fetchpriority="high" width="735" height="588"></div>
+<div class="tg-hero2__bg" aria-hidden="true"><img src="{img('tg-black-white-palms')}" alt="" fetchpriority="high" width="736" height="736"></div>
 <svg class="tg-hero2__arc" viewBox="0 0 200 600" aria-hidden="true"><path d="M180 0 C 20 160, 20 440, 180 600" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
 <div class="tg-wrap tg-hero2__in">
  <div class="tg-hero2__copy">
@@ -411,7 +411,7 @@ def el_sc(sc):
     return {'id': rid(), 'elType': 'widget', 'widgetType': 'shortcode', 'settings': {'shortcode': sc}, 'elements': []}
 def container(children, title=''):
     return {'id': rid(), 'elType': 'container', 'isInner': False, 'settings': {'content_width': 'full', 'flex_gap': {'unit': 'px', 'size': 0, 'column': '0', 'row': '0'},
-            'padding': {'unit': 'px', 'top': '0', 'right': '0', 'bottom': '0', 'left': '0', 'isLinked': True}, '_title': title}, 'elements': children}
+            'padding': {'unit': 'px', 'top': '0', 'right': '0', 'bottom': '0', 'left': '0', 'isLinked': True}, 'css_classes': 'e-no-lazyload', '_title': title}, 'elements': children}
 def section_to_els(h):
     # split around [[FORM:id]] so the real WPForms shortcode widget is used
     import re
