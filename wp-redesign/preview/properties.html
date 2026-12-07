@@ -304,6 +304,63 @@
 body.tg-page .site-content .ast-container{max-width:none;padding:0}
 .tg-head .tg-tabs{flex:none}
 .tg-sec--navy .tg-formcard h3,.tg-formcard h3{color:var(--tg-navy)}
+
+/* Hero v2 (Havenly-style): photo fades into cream; text always on a solid, high-contrast area */
+.tg-hero2{position:relative;background:var(--tg-cream);overflow:hidden;margin-top:-84px;padding-top:84px}
+.tg-hero2__bg{position:absolute;top:0;right:0;bottom:56px;width:64%;border-bottom-left-radius:220px 120px;overflow:hidden}
+.tg-hero2__bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.tg-hero2__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tg-cream) 0%,rgba(246,242,234,.92) 16%,rgba(246,242,234,.55) 34%,rgba(246,242,234,0) 58%),linear-gradient(0deg,rgba(0,0,40,.18),rgba(0,0,40,0) 40%)}
+.tg-hero2__arc{position:absolute;left:-60px;top:60px;width:200px;height:600px;color:var(--tg-gold);opacity:.45;pointer-events:none}
+.tg-hero2__in{position:relative;z-index:2;min-height:700px;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:0}
+.tg-hero2__copy{display:grid;gap:22px;max-width:600px;padding:40px 0 64px}
+.tg-hero2 .tg-h1{font-size:clamp(44px,6.2vw,88px);line-height:1.02;color:var(--tg-navy);text-shadow:0 1px 0 rgba(246,242,234,.6)}
+.tg-hero2 .tg-h1 em{color:var(--tg-gold-ink);font-style:italic}
+.tg-hero2 .tg-lead{color:#2E3150;font-size:19px;max-width:44ch}
+.tg-pill{display:inline-flex;align-items:center;gap:8px;width:max-content;padding:8px 14px;border-radius:999px;background:rgba(204,153,51,.16);color:var(--tg-gold-ink);font:700 13px/1 var(--tg-sans);letter-spacing:.02em}
+.tg-btn--plain{background:transparent;color:var(--tg-navy)!important;padding:0 6px}
+.tg-btn--plain:hover{color:var(--tg-gold-ink)!important}
+.tg-circ{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1.5px var(--tg-line),0 8px 20px -10px rgba(0,0,64,.4);color:var(--tg-navy)}
+.tg-btn--plain:hover svg{transform:none}
+/* Floating glass search bar */
+.tg-search{display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:center;gap:0;padding:10px 10px 10px 8px;border-radius:999px;margin-bottom:28px;max-width:1080px;background:rgba(255,255,255,.82)}
+.tg-search__f{display:flex;align-items:center;gap:12px;padding:6px 20px;border-left:1px solid var(--tg-line);cursor:pointer;min-height:56px}
+.tg-search__f:first-child{border-left:0}
+.tg-search__f .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--tg-navy);color:var(--tg-gold-2);flex:none}
+.tg-search__f .ic svg{width:18px;height:18px}
+.tg-search__f .tx{display:grid;gap:2px;flex:1;min-width:0}
+.tg-search__f b{font:700 13px/1.2 var(--tg-sans);color:var(--tg-navy)}
+.tg-search__f select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23000040' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center;padding:2px 18px 2px 0;font:500 15px/1.3 var(--tg-sans);color:#3A3D5C;cursor:pointer;width:100%;min-height:24px}
+.tg-search__f select:focus{outline:none}
+.tg-search__f:focus-within{background:rgba(0,0,64,.04);border-radius:999px}
+.tg-search__btn{min-height:58px;padding:0 34px}
+.tg-search__btn svg{width:18px;height:18px}
+.tg-search__btn:hover svg{transform:none}
+.tg-res{margin:-12px 0 24px;padding:14px 18px;border-radius:14px;background:#fff;border:1px solid var(--tg-line);color:var(--tg-ink)}
+.tg-res a{color:var(--tg-navy);font-weight:700;text-decoration:underline}
+@media (max-width:1024px){
+  .tg-hero2__bg{width:100%;bottom:auto;height:460px;border-bottom-left-radius:0}
+  .tg-hero2__bg::after{background:linear-gradient(0deg,var(--tg-cream) 0%,rgba(246,242,234,.6) 22%,rgba(246,242,234,0) 50%)}
+  .tg-hero2__arc{display:none}
+  .tg-hero2__in{min-height:0;padding-top:360px}
+  .tg-hero2__copy{padding:0 0 32px}
+  .tg-search{grid-template-columns:1fr 1fr;border-radius:28px;padding:10px;gap:6px}
+  .tg-search__f{border-left:0;background:rgba(255,255,255,.7);border-radius:18px}
+  .tg-search__btn{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .tg-hero2__bg{height:340px}
+  .tg-hero2__in{padding-top:260px}
+  .tg-search{grid-template-columns:1fr}
+}
+.tg-hero2__copy{max-width:640px}
+.tg-hero2 .tg-h1{font-size:clamp(44px,5.8vw,82px);text-wrap:balance}
+.tg h1,.tg h2{text-wrap:balance}
+/* Floating header: fixed so it works inside Elementor/Xpro wrappers; pages start with a full-bleed hero underneath */
+.tg-header{position:fixed;left:0;right:0;top:0;padding:14px 16px}
+.admin-bar .tg-header{top:32px}
+@media (max-width:782px){.admin-bar .tg-header{top:46px}}
+.tg-hero2{margin-top:0;padding-top:96px}
+@media (max-width:1024px){.tg-hero2{padding-top:0}}
 </style></head><body><div class="tg tg-header">
 <nav class="tg-nav tg-glass" aria-label="Main">
   <a class="tg-nav__logo" href="https://thankgodproperties.com/" aria-label="ThankGod Properties home"><img src="/tmp/claude-0/s/836838305031/scratchpad/logo1386.png" alt="ThankGod Properties Limited" width="776" height="163"></a>
@@ -329,7 +386,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
 <div class="tg-wrap"><p class="tg-crumbs"><a href="https://thankgodproperties.com/">Home</a> / Properties</p><span class="tg-eyebrow">Our properties</span><h1 class="tg-h1" style="max-width:16ch">Find the plot that <em style="color:var(--tg-gold-2)">fits your plan</em></h1><p class="tg-lead">Land to hold for growth, or a plot ready to build on today. Every estate is documented, accessible and open for free inspection.</p></div></section><section class="tg tg-sec tg-sec--cream"><div class="tg-wrap">
 <div class="tg-head"><div><span class="tg-eyebrow">9 estates</span><h2 class="tg-h2">All <em>properties</em></h2></div>
 <div class="tg-tabs" data-tg-filters role="tablist"><button class="tg-tab" type="button" data-tg-filter="all" aria-selected="true">All</button><button class="tg-tab" type="button" data-tg-filter="land" aria-selected="false">Land banking</button><button class="tg-tab" type="button" data-tg-filter="build" aria-selected="false">Buy and build</button></div></div>
-<div class="tg-grid tg-grid--3"><article class="tg-card tg-reveal" data-tg-cat="land">
+<div class="tg-grid tg-grid--3"><article class="tg-card tg-reveal" data-tg-cat="land" data-loc="elele, etche" data-min="750000" data-max="1500000">
  <a href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%2C%20I%27m%20interested%20in%20Campus%20Layout%20%28Elele%2C%20Etche%29.%20Please%20share%20availability%20and%20payment%20plan." target="_blank" rel="noopener" style="display:contents">
  <div class="tg-card__img"><img src="../../wp-assets/tg-estate-roads-green.webp" alt="Campus Layout, Elele, Etche" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">Land banking</span></div>
  <div class="tg-card__body">
@@ -338,7 +395,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
   <p style="font-size:14px;color:var(--tg-muted)">Classic ₦750,000 · Premium ₦1,500,000</p>
   <div class="tg-card__foot"><span class="tg-price"><small>Plots</small>From ₦750,000</span><span class="tg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
  </div></a>
-</article><article class="tg-card tg-reveal" data-tg-cat="land">
+</article><article class="tg-card tg-reveal" data-tg-cat="land" data-loc="ipo/abara" data-min="1500000" data-max="3000000">
  <a href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%2C%20I%27m%20interested%20in%20Hallel%20Estate%20Extension%20%28Ipo%20/%20Abara%29.%20Please%20share%20availability%20and%20payment%20plan." target="_blank" rel="noopener" style="display:contents">
  <div class="tg-card__img"><img src="../../wp-assets/tg-palm-estate-roads.webp" alt="Hallel Estate Extension, Ipo / Abara" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">Land banking</span></div>
  <div class="tg-card__body">
@@ -347,7 +404,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
   <p style="font-size:14px;color:var(--tg-muted)">Classic ₦1,500,000 · Premium ₦3,000,000</p>
   <div class="tg-card__foot"><span class="tg-price"><small>Plots</small>From ₦1.5M</span><span class="tg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
  </div></a>
-</article><article class="tg-card tg-reveal" data-tg-cat="land">
+</article><article class="tg-card tg-reveal" data-tg-cat="land" data-loc="abara, etche" data-min="1300000" data-max="2500000">
  <a href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%2C%20I%27m%20interested%20in%20Hallel%20Estate%20Phase%202%20%28Abara%2C%20Etche%29.%20Please%20share%20availability%20and%20payment%20plan." target="_blank" rel="noopener" style="display:contents">
  <div class="tg-card__img"><img src="../../wp-assets/tg-estate-roads-hills.webp" alt="Hallel Estate Phase 2, Abara, Etche" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">Land banking</span></div>
  <div class="tg-card__body">
@@ -356,7 +413,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
   <p style="font-size:14px;color:var(--tg-muted)">Classic ₦1,300,000 · Premium ₦2,500,000</p>
   <div class="tg-card__foot"><span class="tg-price"><small>Plots</small>From ₦1.3M</span><span class="tg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
  </div></a>
-</article><article class="tg-card tg-reveal" data-tg-cat="build">
+</article><article class="tg-card tg-reveal" data-tg-cat="build" data-loc="eliozu" data-min="15000000" data-max="30000000">
  <a href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%2C%20I%27m%20interested%20in%20Uptown%20Layout%20%28Eliozu%29.%20Please%20share%20availability%20and%20payment%20plan." target="_blank" rel="noopener" style="display:contents">
  <div class="tg-card__img"><img src="../../wp-assets/tg-white-villa-evening.webp" alt="Uptown Layout, Eliozu" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">Buy & build</span></div>
  <div class="tg-card__body">
@@ -365,7 +422,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
   <p style="font-size:14px;color:var(--tg-muted)">Classic ₦15,000,000 · Premium ₦30,000,000</p>
   <div class="tg-card__foot"><span class="tg-price"><small>Plots</small>From ₦15M</span><span class="tg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
  </div></a>
-</article><article class="tg-card tg-reveal" data-tg-cat="build">
+</article><article class="tg-card tg-reveal" data-tg-cat="build" data-loc="egbelu, rumuekini" data-min="8000000" data-max="15000000">
  <a href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%2C%20I%27m%20interested%20in%20Bryan%27s%20Court%20%28Egbelu%2C%20Rumuekini%29.%20Please%20share%20availability%20and%20payment%20plan." target="_blank" rel="noopener" style="display:contents">
  <div class="tg-card__img"><img src="../../wp-assets/tg-grey-duplex.webp" alt="Bryan&#x27;s Court, Egbelu, Rumuekini" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">Buy & build</span></div>
  <div class="tg-card__body">
@@ -374,7 +431,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
   <p style="font-size:14px;color:var(--tg-muted)">Classic ₦8,000,000 · Premium ₦15,000,000</p>
   <div class="tg-card__foot"><span class="tg-price"><small>Plots</small>From ₦8M</span><span class="tg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
  </div></a>
-</article><article class="tg-card tg-reveal" data-tg-cat="build">
+</article><article class="tg-card tg-reveal" data-tg-cat="build" data-loc="off east-west road, aluu" data-min="9000000" data-max="17000000">
  <a href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%2C%20I%27m%20interested%20in%20Aviva%20Residence%20%28Off%20East-West%20Road%2C%20Aluu%29.%20Please%20share%20availability%20and%20payment%20plan." target="_blank" rel="noopener" style="display:contents">
  <div class="tg-card__img"><img src="../../wp-assets/tg-white-duplex-car.webp" alt="Aviva Residence, Off East-West Road, Aluu" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">Buy & build</span></div>
  <div class="tg-card__body">
@@ -383,7 +440,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
   <p style="font-size:14px;color:var(--tg-muted)">Classic ₦9,000,000 · Premium ₦17,000,000</p>
   <div class="tg-card__foot"><span class="tg-price"><small>Plots</small>From ₦9M</span><span class="tg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
  </div></a>
-</article><article class="tg-card tg-reveal" data-tg-cat="build">
+</article><article class="tg-card tg-reveal" data-tg-cat="build" data-loc="aluu road, rumuekini" data-min="13000000" data-max="25000000">
  <a href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%2C%20I%27m%20interested%20in%20Imperial%20Haven%20%28Aluu%20Road%2C%20Rumuekini%29.%20Please%20share%20availability%20and%20payment%20plan." target="_blank" rel="noopener" style="display:contents">
  <div class="tg-card__img"><img src="../../wp-assets/tg-black-white-palms.webp" alt="Imperial Haven, Aluu Road, Rumuekini" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">Buy & build</span></div>
  <div class="tg-card__body">
@@ -392,7 +449,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
   <p style="font-size:14px;color:var(--tg-muted)">Classic ₦13,000,000 · Premium ₦25,000,000</p>
   <div class="tg-card__foot"><span class="tg-price"><small>Plots</small>From ₦13M</span><span class="tg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
  </div></a>
-</article><article class="tg-card tg-reveal" data-tg-cat="build">
+</article><article class="tg-card tg-reveal" data-tg-cat="build" data-loc="isiokpo" data-min="2500000" data-max="4000000">
  <a href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%2C%20I%27m%20interested%20in%20Noble%20Wood%20Residence%20%28Isiokpo%29.%20Please%20share%20availability%20and%20payment%20plan." target="_blank" rel="noopener" style="display:contents">
  <div class="tg-card__img"><img src="../../wp-assets/tg-navy-white-duplex.webp" alt="Noble Wood Residence, Isiokpo" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">Buy & build</span></div>
  <div class="tg-card__body">
@@ -401,7 +458,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
   <p style="font-size:14px;color:var(--tg-muted)">Classic ₦2,500,000 · Premium ₦4,000,000</p>
   <div class="tg-card__foot"><span class="tg-price"><small>Plots</small>From ₦2.5M</span><span class="tg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
  </div></a>
-</article><article class="tg-card tg-reveal" data-tg-cat="build">
+</article><article class="tg-card tg-reveal" data-tg-cat="build" data-loc="igwuruta" data-min="6000000" data-max="12000000">
  <a href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%2C%20I%27m%20interested%20in%20Crestview%20Residence%20%28Igwuruta%29.%20Please%20share%20availability%20and%20payment%20plan." target="_blank" rel="noopener" style="display:contents">
  <div class="tg-card__img"><img src="../../wp-assets/tg-grey-stone-duplex.webp" alt="Crestview Residence, Igwuruta" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">Buy & build</span></div>
  <div class="tg-card__body">
@@ -458,5 +515,10 @@ if(document.readyState!=='loading'){rev();act();}else document.addEventListener(
 document.addEventListener('click',function(e){var b=e.target.closest('[data-tg-filter]');if(!b)return;var g=b.closest('[data-tg-filters]');var f=b.getAttribute('data-tg-filter');
 g.querySelectorAll('[data-tg-filter]').forEach(function(x){x.setAttribute('aria-selected',x===b)});
 document.querySelectorAll('[data-tg-cat]').forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-tg-cat')===f)?'':'none'});});
+var q=new URLSearchParams(location.search);if(q.get('loc')||q.get('type')||q.get('budget')){var go=function(){var L=(q.get('loc')||'').toLowerCase(),T=q.get('type')||'',B=(q.get('budget')||'').split('-'),mn=+B[0]||0,mx=B[1]?+B[1]:Infinity,n=0;
+var cs=document.querySelectorAll('article[data-tg-cat][data-min]');if(!cs.length)return;cs.forEach(function(c){var ok=(!T||c.dataset.tgCat===T)&&(!L||c.dataset.loc.indexOf(L)>-1)&&(+c.dataset.min<=mx&&+c.dataset.max>=mn);c.style.display=ok?'':'none';if(ok)n++;});
+var g=cs[0].parentNode,m=document.getElementById('tg-res');if(!m){m=document.createElement('p');m.id='tg-res';m.className='tg-res';g.parentNode.insertBefore(m,g);}
+m.innerHTML=n?('Showing '+n+' estate'+(n>1?'s':'')+' that match your search. <a href="'+location.pathname+'">Show all</a>'):('No estate matches that search yet. <a href="'+location.pathname+'">Show all properties</a> or call 09036573256.');
+g.scrollIntoView({behavior:'smooth',block:'start'});};if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);}
 })();
 </script></body></html>

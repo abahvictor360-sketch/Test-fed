@@ -96,6 +96,11 @@ if(document.readyState!=='loading'){rev();act();}else document.addEventListener(
 document.addEventListener('click',function(e){var b=e.target.closest('[data-tg-filter]');if(!b)return;var g=b.closest('[data-tg-filters]');var f=b.getAttribute('data-tg-filter');
 g.querySelectorAll('[data-tg-filter]').forEach(function(x){x.setAttribute('aria-selected',x===b)});
 document.querySelectorAll('[data-tg-cat]').forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-tg-cat')===f)?'':'none'});});
+var q=new URLSearchParams(location.search);if(q.get('loc')||q.get('type')||q.get('budget')){var go=function(){var L=(q.get('loc')||'').toLowerCase(),T=q.get('type')||'',B=(q.get('budget')||'').split('-'),mn=+B[0]||0,mx=B[1]?+B[1]:Infinity,n=0;
+var cs=document.querySelectorAll('article[data-tg-cat][data-min]');if(!cs.length)return;cs.forEach(function(c){var ok=(!T||c.dataset.tgCat===T)&&(!L||c.dataset.loc.indexOf(L)>-1)&&(+c.dataset.min<=mx&&+c.dataset.max>=mn);c.style.display=ok?'':'none';if(ok)n++;});
+var g=cs[0].parentNode,m=document.getElementById('tg-res');if(!m){m=document.createElement('p');m.id='tg-res';m.className='tg-res';g.parentNode.insertBefore(m,g);}
+m.innerHTML=n?('Showing '+n+' estate'+(n>1?'s':'')+' that match your search. <a href="'+location.pathname+'">Show all</a>'):('No estate matches that search yet. <a href="'+location.pathname+'">Show all properties</a> or call 09036573256.');
+g.scrollIntoView({behavior:'smooth',block:'start'});};if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);}
 })();
 </script>'''
 
@@ -125,7 +130,7 @@ def footer():
 def card(e, cat, kind):
     lo = 'From ' + naira(e['classic'])
     msg = f"Hello ThankGod Properties, I'm interested in {e['name']} ({e['loc']}). Please share availability and payment plan."
-    return f'''<article class="tg-card tg-reveal" data-tg-cat="{cat}">
+    return f'''<article class="tg-card tg-reveal" data-tg-cat="{cat}" data-loc="{e['loc'].lower().replace(' / ','/')}" data-min="{e['classic']}" data-max="{e['premium']}">
  <a href="{wa(msg)}" target="_blank" rel="noopener" style="display:contents">
  <div class="tg-card__img"><img src="{img(e['img'])}" alt="{html.escape(e['name'])}, {html.escape(e['loc'])}" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">{kind}</span></div>
  <div class="tg-card__body">
@@ -176,21 +181,28 @@ def features(navy=False):
 # ---------- HOME ----------
 def home():
     s = []
-    s.append(f'''<section class="tg tg-hero"><div class="tg-wrap tg-hero__grid">
-<div class="tg-hero__copy">
- <span class="tg-eyebrow">Port Harcourt real estate</span>
- <h1 class="tg-h1">Land you can build a life on, <em>in Port Harcourt.</em></h1>
- <p class="tg-lead">Genuine plots and buy-and-build estates from ThankGod Properties Limited, trusted by over 200 families and organizations to create predictable, long-term wealth.</p>
- <div class="tg-hero__ctas"><a class="tg-btn tg-btn--navy" href="#tg-choose">Choose your plot {ARROW}</a><a class="tg-btn tg-btn--ghost" href="{SITE}/inspection/">Book free inspection</a></div>
-</div>
-<div class="tg-hero__media">
- <img src="{img('tg-white-villa-evening')}" alt="Modern white duplex at dusk" fetchpriority="high" width="736" height="755">
- <div class="tg-chip tg-chip--tl tg-glass"><span class="ic">{ic('users',' width="20" height="20"')}</span><span><b>200+ families</b>already investing</span></div>
- <div class="tg-chip tg-chip--br tg-glass"><span class="ic">{ic('sprout',' width="20" height="20"')}</span><span><b>From ₦750,000</b>land banking plots</span></div>
-</div></div>
-<div class="tg-trust"><div class="tg-wrap"><ul>
- <li>{ic('doc')} Verified documents</li><li>{ic('road')} Access roads, dry land</li><li>{ic('wallet')} Flexible payment plans</li><li>{ic('eye')} Free site inspection</li>
-</ul></div></div></section>''')
+    locs = ['Etche', 'Ipo / Abara', 'Eliozu', 'Rumuekini', 'Aluu', 'Isiokpo', 'Igwuruta']
+    lo_opts = ''.join(f'<option value="{l.lower().replace(" / ","/")}">{l}</option>' for l in locs)
+    s.append(f'''<section class="tg tg-hero2">
+<div class="tg-hero2__bg" aria-hidden="true"><img src="{img('tg-night-villa-lights')}" alt="" fetchpriority="high" width="735" height="588"></div>
+<svg class="tg-hero2__arc" viewBox="0 0 200 600" aria-hidden="true"><path d="M180 0 C 20 160, 20 440, 180 600" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+<div class="tg-wrap tg-hero2__in">
+ <div class="tg-hero2__copy">
+  <span class="tg-pill">{ic('home',' width="15" height="15"')} Port Harcourt real estate</span>
+  <h1 class="tg-h1">Own land you can <em>build a life on</em></h1>
+  <p class="tg-lead">Genuine plots and buy-and-build estates, with verified documents and free inspection. Trusted by over 200 families and organizations.</p>
+  <div class="tg-hero__ctas">
+   <a class="tg-btn tg-btn--navy" href="{SITE}/properties/">Browse properties {ARROW}</a>
+   <a class="tg-btn tg-btn--plain" href="{SITE}/inspection/"><span class="tg-circ">{ic('cal',' width="16" height="16"')}</span> Book free inspection</a>
+  </div>
+ </div>
+ <form class="tg-search tg-glass" action="{SITE}/properties/" method="get" role="search" aria-label="Find a property">
+  <label class="tg-search__f"><span class="ic">{ic('pin')}</span><span class="tx"><b>Location</b><select name="loc"><option value="">Any location</option>{lo_opts}</select></span></label>
+  <label class="tg-search__f"><span class="ic">{ic('home')}</span><span class="tx"><b>Property type</b><select name="type"><option value="">Any type</option><option value="land">Land banking</option><option value="build">Buy and build</option></select></span></label>
+  <label class="tg-search__f"><span class="ic">{ic('wallet')}</span><span class="tx"><b>Budget</b><select name="budget"><option value="">Any budget</option><option value="0-1000000">Under ₦1M</option><option value="1000000-5000000">₦1M to ₦5M</option><option value="5000000-15000000">₦5M to ₦15M</option><option value="15000000-">Above ₦15M</option></select></span></label>
+  <button class="tg-btn tg-btn--navy tg-search__btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Search</button>
+ </form>
+</div></section>''')
 
     data = {e['id']: dict(name=e['name'], loc=e['loc'], img=img(e['img']), alt=img(e.get('alt', e['img'])),
                           opts=[dict(t='Classic', p=e['classic']), dict(t='Premium', p=e['premium'])], kind='Land banking') for e in LAND}
