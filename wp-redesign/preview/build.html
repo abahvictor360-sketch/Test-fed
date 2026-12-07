@@ -58,7 +58,8 @@
 .tg-header{position:sticky;top:0;z-index:999;padding:14px 0;pointer-events:none}
 .tg-header > *{pointer-events:auto}
 .tg-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1240px;margin:0 auto;padding:10px 10px 10px 22px;border-radius:999px;transition:background .3s}
-.tg-nav__logo img{height:44px;width:auto}
+.tg-nav__logo{display:flex;align-items:center}
+.tg-nav__logo img{height:40px;width:auto;max-width:200px;object-fit:contain}
 .tg-nav__menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .tg-nav__menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font:600 15px/1 var(--tg-sans);color:var(--tg-navy);transition:background .2s}
 .tg-nav__menu a:hover,.tg-nav__menu a[aria-current="page"]{background:rgba(0,0,64,.07)}
@@ -78,7 +79,7 @@
   .tg-mnav a.sub{padding-left:32px;font-weight:500}
   .tg-mnav a:hover{background:rgba(0,0,64,.06)}
 }
-@media (max-width:560px){.tg-nav__right .tg-btn--navy{display:none}.tg-nav__logo img{height:38px}}
+@media (max-width:560px){.tg-nav__right .tg-btn--navy{display:none}.tg-nav__logo img{height:34px}}
 
 /* Hero */
 .tg-hero{padding:40px 0 0;background:var(--tg-cream)}
@@ -244,7 +245,7 @@
 .tg-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .tg-footer a:hover{color:#fff}
 .tg-footer__brand{display:grid;gap:20px}
-.tg-footer__brand img{height:52px;width:auto;background:#fff;border-radius:14px;padding:6px 12px}
+.tg-footer__brand img{height:auto;width:220px;max-width:100%;background:var(--tg-cream);border-radius:16px;padding:14px 18px;box-sizing:content-box}
 .tg-footer__brand p{max-width:36ch}
 .tg-social{display:flex;gap:10px}
 .tg-social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;transition:.2s}
@@ -299,7 +300,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
 .tg-sec--navy .tg-formcard h3,.tg-formcard h3{color:var(--tg-navy)}
 </style></head><body><div class="tg tg-header">
 <nav class="tg-nav tg-glass" aria-label="Main">
-  <a class="tg-nav__logo" href="https://thankgodproperties.com/" aria-label="ThankGod Properties home"><img src="https://placehold.co/160x44/fff/000040?text=TG+Properties" alt="ThankGod Properties Limited" width="160" height="44"></a>
+  <a class="tg-nav__logo" href="https://thankgodproperties.com/" aria-label="ThankGod Properties home"><img src="/tmp/claude-0/s/836838305031/scratchpad/logo1386.png" alt="ThankGod Properties Limited" width="776" height="163"></a>
   <ul class="tg-nav__menu">
     <li><a href="https://thankgodproperties.com/">Home</a></li><li><a href="https://thankgodproperties.com/about-us/">About</a></li>
     <li class="tg-nav__dd"><a href="https://thankgodproperties.com/properties/" aria-current="page">Properties</a>
@@ -432,7 +433,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
 <div class="tg-wrap">
  <div class="tg-footer__top">
   <div class="tg-footer__brand">
-   <img src="https://placehold.co/160x44/fff/000040?text=TG+Properties" alt="ThankGod Properties Limited" width="170" height="52">
+   <img src="/tmp/claude-0/s/836838305031/scratchpad/logo1386.png" alt="ThankGod Properties Limited" width="776" height="163">
    <p>Helping families and organizations create predictable, sustainable wealth through strategic real estate investment in Port Harcourt.</p>
    <div class="tg-social">
     <a href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%2C%20I%20would%20like%20to%20know%20more%20about%20your%20properties." aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>

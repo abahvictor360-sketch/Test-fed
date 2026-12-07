@@ -3,7 +3,7 @@ import json, random, string, os, html, urllib.parse
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 U = 'https://thankgodproperties.com/wp-content/uploads/2026/12/'
-LOGO = 'https://thankgodproperties.com/wp-content/uploads/2025/01/cropped-new-Logo.png'
+LOGO = 'https://thankgodproperties.com/wp-content/uploads/2025/01/cropped-new-Logo.png'  # Media Library ID 1386 = Astra site logo
 SITE = 'https://thankgodproperties.com'
 WA = '2349036573256'
 PH1, PH2 = '09151145941', '09036573256'
@@ -65,7 +65,7 @@ def header(active=''):
         return f'<li><a href="{SITE}{href}"{cur}>{label}</a></li>'
     return f'''<div class="tg tg-header">
 <nav class="tg-nav tg-glass" aria-label="Main">
-  <a class="tg-nav__logo" href="{SITE}/" aria-label="ThankGod Properties home"><img src="{LOGO}" alt="ThankGod Properties Limited" width="160" height="44"></a>
+  <a class="tg-nav__logo" href="{SITE}/" aria-label="ThankGod Properties home"><img src="{LOGO}" alt="ThankGod Properties Limited" width="776" height="163"></a>
   <ul class="tg-nav__menu">
     {a('/', 'Home', 'home')}{a('/about-us/', 'About', 'about')}
     <li class="tg-nav__dd"><a href="{SITE}/properties/"{' aria-current="page"' if active in ('properties','land','build') else ''}>Properties</a>
@@ -104,7 +104,7 @@ def footer():
 <div class="tg-wrap">
  <div class="tg-footer__top">
   <div class="tg-footer__brand">
-   <img src="{LOGO}" alt="ThankGod Properties Limited" width="170" height="52">
+   <img src="{LOGO}" alt="ThankGod Properties Limited" width="776" height="163">
    <p>Helping families and organizations create predictable, sustainable wealth through strategic real estate investment in Port Harcourt.</p>
    <div class="tg-social">
     <a href="{wa('Hello ThankGod Properties, I would like to know more about your properties.')}" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">{ic('chat')}</a>
@@ -428,7 +428,7 @@ if __name__ == '__main__':
     for k, v in res.items():
         body = header(v['active']) + ''.join(re.sub(r'\[\[FORM:\d+\]\]', fake_form, s) for s in v['sections']) + footer() + GLOBAL_JS
         pv=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{k}</title><style>body{{margin:0;background:#F6F2EA}}{css}</style></head><body>{body}</body></html>'
-        pv=pv.replace(U,'../../wp-assets/').replace(LOGO,'https://placehold.co/160x44/fff/000040?text=TG+Properties')
+        pv=pv.replace(U,'../../wp-assets/').replace(LOGO,'/tmp/claude-0/s/836838305031/scratchpad/logo1386.png')
         open(os.path.join(OUT, 'preview', k + '.html'), 'w').write(pv)
         json.dump(v['elementor'], open(os.path.join(OUT, 'elementor', k + '.json'), 'w'))
     json.dump([container([el_html(header('') + GLOBAL_JS)], 'Header')], open(os.path.join(OUT, 'elementor', '_header.json'), 'w'))
