@@ -389,6 +389,90 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
 .e-con .tg-phero::after{background-image:linear-gradient(180deg,rgba(0,0,40,.25) 0%,rgba(0,0,40,.35) 40%,rgba(0,0,40,.88) 100%)!important}
 .e-con .tg-cta::after{background-image:linear-gradient(90deg,rgba(0,0,40,.92) 0%,rgba(0,0,40,.6) 55%,rgba(0,0,40,.1) 100%)!important}
 .e-con .tg-band::before{background-image:radial-gradient(circle,rgba(204,153,51,.35),transparent 65%)!important}
+/* ===== Responsive v2: tablet & mobile ===== */
+@media (max-width:1024px){
+  .tg-hero2{padding-top:0}
+  .tg-hero2__bg{position:relative;top:auto;right:auto;bottom:auto;width:auto;height:auto;aspect-ratio:16/10;max-height:520px;margin:0 12px;border-radius:0 0 32px 32px}
+  .e-con .tg-hero2__bg::after,.tg-hero2__bg::after{background-image:linear-gradient(180deg,rgba(0,0,40,.28) 0%,rgba(0,0,40,0) 30%)!important}
+  .tg-hero2__in{padding-top:32px}
+  .tg-hero2__copy{padding:0 0 28px;max-width:680px}
+  .tg-head{margin-bottom:32px}
+  .tg-sel{gap:28px}
+  .tg-cta{min-height:380px}
+  .tg-cta::after,.e-con .tg-cta::after{background-image:linear-gradient(90deg,rgba(0,0,40,.92) 0%,rgba(0,0,40,.75) 60%,rgba(0,0,40,.45) 100%)!important}
+  .tg-split{gap:56px}
+  .tg-split__media{max-width:560px}
+  .tg-band img{max-width:420px;margin:0 auto}
+  .tg-footer__big{font-size:clamp(40px,12vw,120px)}
+}
+@media (max-width:640px){
+  .tg-hero2__bg{aspect-ratio:1/1;max-height:420px;margin:0 8px;border-radius:0 0 26px 26px}
+  .tg-hero2__in{padding-top:24px}
+  .tg-hero2 .tg-h1{font-size:clamp(38px,10.5vw,52px)}
+  .tg-hero2 .tg-lead{font-size:17px}
+  .tg-hero__ctas{gap:10px}
+  .tg-hero__ctas .tg-btn{width:100%}
+  .tg-hero__ctas .tg-btn--plain{justify-content:flex-start}
+  .tg-pill{font-size:12px;padding:7px 12px}
+  .tg-h2{font-size:clamp(28px,8vw,38px)}
+  .tg-lead{font-size:16.5px}
+  .tg-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .tg-head .tg-btn{width:100%}
+  .tg-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tg-tabs::-webkit-scrollbar{display:none}
+  .tg-tab{flex:none;white-space:nowrap}
+  .tg-opt{padding:16px}
+  .tg-opt .p{font-size:16px}
+  .tg-sum__price{font-size:36px}
+  .tg-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}
+  .tg-gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .tg-gal figure:nth-child(n+7){display:none}
+  .tg-gal figcaption{font-size:12px;padding:6px 10px}
+  .tg-card__body{padding:18px}
+  .tg-card__foot .tg-btn{min-height:44px}
+  .tg-feat{padding:22px}
+  .tg-split__media .float{width:42%;right:8px;bottom:-16px;border-width:4px}
+  .tg-quote{font-size:21px}
+  .tg-band{padding:32px 22px;border-radius:26px;text-align:left}
+  .tg-band img{max-width:300px}
+  .tg-cta{border-radius:26px;min-height:0}
+  .tg-cta__in{padding:36px 22px}
+  .tg-cta .tg-btn{width:100%}
+  .tg-book{gap:36px}
+  .tg-phero{min-height:420px}
+  .tg-phero .tg-wrap{padding-top:120px;padding-bottom:40px}
+  .tg-phero .tg-h1{font-size:clamp(34px,9.5vw,46px)}
+  .tg-team{grid-template-columns:1fr 1fr;gap:12px}
+  .tg-person figcaption{padding:12px 10px 14px}
+  .tg-person b{font-size:15.5px}
+  .tg-person span{font-size:12.5px}
+  .tg-steps{gap:12px}
+  .tg-map{min-height:300px}
+  .tg-footer{padding-top:64px}
+  .tg-footer__bot{flex-direction:column;gap:6px;margin-top:40px}
+  .tg-footer__big{margin-top:32px}
+}
+@media (max-width:380px){.tg-team{grid-template-columns:1fr}.tg-stats{gap:8px}.tg-stat b{font-size:28px}}
+/* Tablet landscape: keep two-up grids comfortable */
+@media (min-width:641px) and (max-width:1024px){
+  .tg-team{grid-template-columns:repeat(3,1fr)}
+  .tg-book{grid-template-columns:1fr}
+  .tg-formcard{max-width:640px}
+}
+/* Menu button: neutralise theme button padding so the icon shows */
+.tg .tg-nav__toggle,.tg button.tg-nav__toggle{padding:0!important;min-width:48px;min-height:48px;flex:none;line-height:1;box-shadow:none}
+.tg .tg-nav__toggle svg{width:22px!important;height:22px!important;flex:none;display:block}
+.tg .tg-nav__toggle:hover,.tg .tg-nav__toggle:focus{background:var(--tg-navy-2,#0B0B5C);color:#fff}
+/* Grid items must be allowed to shrink below their content (stops sideways overflow on phones) */
+.tg-book>*,.tg-split>*,.tg-sel>*,.tg-hero__grid>*,.tg-band>*,.tg-grid>*,.tg-form>*,.tg-formcard,.tg-sum{min-width:0}
+.tg-book .tg-tabs{max-width:100%}
+html,body{overflow-x:clip}
+/* Beat Elementor's lazy-background rule (background-image:none!important) regardless of container classes */
+.tg-band:not(#tg-x){background-image:linear-gradient(135deg,#000040 0%,#0B0B5C 60%,#1A1470 100%)!important;background-color:#000040!important}
+.tg-band:not(#tg-x)::before{background-image:radial-gradient(circle,rgba(204,153,51,.35),transparent 65%)!important}
+.tg-cta:not(#tg-x)::after{background-image:linear-gradient(90deg,rgba(0,0,40,.92) 0%,rgba(0,0,40,.6) 55%,rgba(0,0,40,.1) 100%)!important}
+.tg-phero:not(#tg-x)::after{background-image:linear-gradient(180deg,rgba(0,0,40,.25) 0%,rgba(0,0,40,.35) 40%,rgba(0,0,40,.88) 100%)!important}
+@media (max-width:1024px){.tg-cta:not(#tg-x)::after{background-image:linear-gradient(90deg,rgba(0,0,40,.92) 0%,rgba(0,0,40,.75) 60%,rgba(0,0,40,.45) 100%)!important}}
 </style></head><body><div class="tg tg-header">
 <nav class="tg-nav tg-glass" aria-label="Main">
   <a class="tg-nav__logo" href="https://thankgodproperties.com/" aria-label="ThankGod Properties home"><img src="/tmp/claude-0/s/836838305031/scratchpad/logo1386.png" alt="ThankGod Properties Limited" width="776" height="163"></a>
