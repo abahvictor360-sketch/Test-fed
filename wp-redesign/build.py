@@ -138,10 +138,10 @@ def card(e, cat, kind):
 
 def tier_card(e, tier, cat, kind):
     price = e[tier]
-    msg = f"Hello ThankGod Properties, I'm interested in a {tier.title()} plot at {e['name']} ({e['loc']}) – {naira_full(price)}."
+    msg = f"Hello ThankGod Properties, I'm interested in a {tier.title()} plot at {e['name']} ({e['loc']}) for {naira_full(price)}."
     im = e['img'] if tier == 'premium' or 'alt' not in e else e['alt']
     return f'''<article class="tg-card tg-reveal" data-tg-cat="{cat}">
- <div class="tg-card__img"><img src="{img(im)}" alt="{html.escape(e['name'])} – {tier} plot" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">{tier.title()}</span></div>
+ <div class="tg-card__img"><img src="{img(im)}" alt="{html.escape(e['name'])}, {tier} plot" loading="lazy" width="736" height="552"><span class="tg-card__tag tg-glass">{tier.title()}</span></div>
  <div class="tg-card__body">
   <h3 class="tg-h3">{html.escape(e['name'])}</h3>
   <p class="tg-card__loc">{ic('pin')} {html.escape(e['loc'])}</p>
@@ -160,17 +160,17 @@ def cta(title, text, image):
 <div class="tg-hero__ctas"><a class="tg-btn tg-btn--gold" href="{SITE}/inspection/">Book inspection {ARROW}</a><a class="tg-btn tg-btn--glass" href="{wa('Hello ThankGod Properties, I would like to book a free inspection.')}" target="_blank" rel="noopener">{ic('chat')} WhatsApp us</a></div></div></div></div></section>'''
 
 FEATURES = [
- ('doc', 'Verified documents', 'Every plot comes with genuine, verifiable documents — you hold them in your hands at inspection.'),
+ ('doc', 'Verified documents', 'Every plot comes with genuine, verifiable documents. You hold them in your hands at inspection.'),
  ('road', 'Accessible, dry land', 'Dry ground with access roads, in locations that are developing fast. No swamp, no surprises.'),
  ('shield', 'No government issues', 'We only sell land free from government acquisition and family disputes.'),
- ('wallet', 'Flexible payment', 'Make a deposit and spread the balance — clients have completed payment over three months.'),
+ ('wallet', 'Flexible payment', 'Make a deposit and spread the balance. Clients have completed payment over three months.'),
 ]
 def features(navy=False):
     items = ''.join(f'<div class="tg-feat tg-reveal"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i, t, d in FEATURES)
     cls = 'tg-sec--navy' if navy else 'tg-sec--cream'
     return f'''<section class="tg tg-sec {cls}"><div class="tg-wrap">
 <div class="tg-head"><div><span class="tg-eyebrow">Why ThankGod Properties</span><h2 class="tg-h2">What every plot <em>comes with</em></h2></div>
-<p class="tg-lead">Four things we settle before you pay a kobo — so the land you see online is the land you get.</p></div>
+<p class="tg-lead">Four things we settle before you pay a kobo, so the land you see online is the land you get.</p></div>
 <div class="tg-grid tg-grid--4">{items}</div></div></section>'''
 
 # ---------- HOME ----------
@@ -180,7 +180,7 @@ def home():
 <div class="tg-hero__copy">
  <span class="tg-eyebrow">Port Harcourt real estate</span>
  <h1 class="tg-h1">Land you can build a life on, <em>in Port Harcourt.</em></h1>
- <p class="tg-lead">Genuine plots and buy-and-build estates from ThankGod Properties Limited — trusted by over 200 families and organizations to create predictable, long-term wealth.</p>
+ <p class="tg-lead">Genuine plots and buy-and-build estates from ThankGod Properties Limited, trusted by over 200 families and organizations to create predictable, long-term wealth.</p>
  <div class="tg-hero__ctas"><a class="tg-btn tg-btn--navy" href="#tg-choose">Choose your plot {ARROW}</a><a class="tg-btn tg-btn--ghost" href="{SITE}/inspection/">Book free inspection</a></div>
 </div>
 <div class="tg-hero__media">
@@ -220,9 +220,9 @@ function draw(){{var d=D[cur],o=d.opts[sel];r.querySelectorAll('.tg-tab').forEac
 r.querySelector('[data-loc]').textContent=d.kind+' \\u00b7 '+d.loc;var box=r.querySelector('.tg-opts');box.innerHTML='';
 d.opts.forEach(function(x,i){{var b=document.createElement('button');b.type='button';b.className='tg-opt';b.setAttribute('role','radio');b.setAttribute('aria-checked',i===sel);
 b.innerHTML='<span class="dot"></span><span class="t"><b>'+x.t+' plot</b><span>'+d.name+'</span></span><span class="p">'+f(x.p)+'</span>';b.onclick=function(){{sel=i;draw()}};box.appendChild(b)}});
-var im=r.querySelector('[data-img]');im.src=sel?d.img:d.alt;im.alt=d.name+', '+d.loc;r.querySelector('[data-kind]').textContent=d.kind;r.querySelector('[data-name]').textContent=d.name+' \\u2014 '+o.t;
+var im=r.querySelector('[data-img]');im.src=sel?d.img:d.alt;im.alt=d.name+', '+d.loc;r.querySelector('[data-kind]').textContent=d.kind;r.querySelector('[data-name]').textContent=d.name+': '+o.t;
 r.querySelector('[data-price]').textContent=f(o.p);r.querySelector('[data-type]').textContent=o.t;r.querySelector('[data-l2]').textContent=d.loc;
-r.querySelector('[data-wa]').href='https://wa.me/{WA}?text='+encodeURIComponent('Hello ThankGod Properties, I am interested in a '+o.t+' plot at '+d.name+' ('+d.loc+') \\u2013 '+f(o.p)+'. Is it available?');}}
+r.querySelector('[data-wa]').href='https://wa.me/{WA}?text='+encodeURIComponent('Hello ThankGod Properties, I am interested in a '+o.t+' plot at '+d.name+' ('+d.loc+') for '+f(o.p)+'. Is it available?');}}
 r.addEventListener('click',function(e){{var t=e.target.closest('.tg-tab');if(t){{cur=t.dataset.id;sel=0;draw()}}}});draw();}})();</script>
 </section>''')
 
@@ -246,7 +246,7 @@ r.addEventListener('click',function(e){{var t=e.target.closest('.tg-tab');if(t){
 <div class="tg-split__media tg-reveal"><div class="main"><img src="{img('tg-handshake-keys')}" alt="Handing over keys to a new home owner" loading="lazy"></div><div class="float"><img src="{img('tg-land-pin-plot')}" alt="Marked plot of land" loading="lazy"></div></div>
 <div class="tg-split__copy tg-reveal"><span class="tg-eyebrow">Who we are</span><h2 class="tg-h2">We can be <em>trusted.</em></h2>
 <p class="tg-quote">“This is the first time I’m seeing land that actually matches what they posted online.”</p>
-<p style="color:var(--tg-muted)">ThankGod Properties Limited is a trusted real estate company in the city of Port Harcourt. Our vision is to help families and organizations create predictable and sustainable wealth through real estate investment — and we keep meeting and exceeding the expectations of our clients.</p>
+<p style="color:var(--tg-muted)">ThankGod Properties Limited is a trusted real estate company in the city of Port Harcourt. Our vision is to help families and organizations create predictable and sustainable wealth through real estate investment, and we keep meeting and exceeding the expectations of our clients.</p>
 <div class="tg-stats"><div class="tg-stat"><b>200+</b><span>Families satisfied</span></div><div class="tg-stat"><b>9</b><span>Active estates</span></div><div class="tg-stat"><b>3 mo</b><span>Payment spread</span></div></div>
 <div><a class="tg-btn tg-btn--navy" href="{SITE}/about-us/">More about us {ARROW}</a></div></div></div></section>''')
 
@@ -260,10 +260,10 @@ r.addEventListener('click',function(e){{var t=e.target.closest('.tg-tab');if(t){
     return s
 
 def book_section():
-    opts = ''.join(f'<option>{e["name"]} – {e["loc"]}</option>' for e in LAND + BUILD)
+    opts = ''.join(f'<option>{e["name"]}, {e["loc"]}</option>' for e in LAND + BUILD)
     return f'''<section class="tg tg-sec tg-sec--navy" id="tg-book"><div class="tg-wrap tg-book">
 <div class="tg-reveal"><span class="tg-eyebrow">Book a site visit</span><h2 class="tg-h2" style="margin-top:14px">See the land <em>before you pay.</em></h2>
-<p class="tg-lead" style="margin-top:16px">Tell us which estate you’d like to see. We reply on WhatsApp to confirm your inspection day — it’s completely free.</p>
+<p class="tg-lead" style="margin-top:16px">Tell us which estate you’d like to see. We reply on WhatsApp to confirm your inspection day. It’s completely free.</p>
 <div class="tg-info"><div><small>Call or WhatsApp</small><p><a href="tel:{PH1}">{PH1}</a> · <a href="tel:{PH2}">{PH2}</a></p></div>
 <div><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></div><div><small>Office</small><p>{ADDR}</p></div></div></div>
 <div class="tg-formcard tg-reveal"><h3>Request an inspection</h3><p>Takes 30 seconds. Opens WhatsApp with your details filled in.</p>
@@ -276,8 +276,13 @@ def book_section():
 
 # ---------- ABOUT ----------
 def about():
-    team = [('Samuel ThankGod Uchena', 'Chief Executive Officer'), ('Onyinyechi Wilson', 'Admin'), ('Oluchi Love Ibe', 'Secretary / Accountant'), ('Adebayo Williams', 'Logistics Officer'), ('Dupe Precious Adewusi', 'Marketing Officer')]
-    people = ''.join(f'<div class="tg-person tg-reveal"><span class="av">{"".join(w[0] for w in n.split()[:2])}</span><b>{n}</b><span>{r}</span></div>' for n, r in team)
+    TU = 'https://thankgodproperties.com/wp-content/uploads/'
+    team = [('Samuel ThankGod Uchena', 'Chief Executive Officer', TU+'2024/03/DSC_6347-removebg-preview.png', True),
+            ('Onyinyechi Wilson', 'Admin', TU+'2024/04/14-e1712610923867.png', False),
+            ('Oluchi Love Ibe', 'Secretary / Accountant', TU+'2024/04/15-1-e1712611468816.png', False),
+            ('Adebayo Williams', 'Logistics Officer', TU+'2024/04/12-e1712611127657.png', False),
+            ('Dupe Precious Adewusi', 'Marketing Officer', TU+'2024/04/13-e1712611093292.png', False)]
+    people = ''.join(f'<figure class="tg-person tg-reveal{" tg-person--cut" if cut else ""}"><div class="ph"><img src="{u}" alt="{n}, {r} at ThankGod Properties" loading="lazy"></div><figcaption><b>{n}</b><span>{r}</span></figcaption></figure>' for n, r, u, cut in team)
     vals = [('target', 'Our mission', 'To be the leading real estate investment company in the world that helps families and organizations create predictable and sustainable wealth through strategic real estate investment globally.'),
             ('eye', 'Our vision', 'To help families and organizations create predictable and sustainable wealth through real estate investment.'),
             ('heart', 'Our promise', 'We strive to impact meaningfully in the real estate sector by meeting and exceeding the expectations of our esteemed clients.')]
@@ -354,10 +359,10 @@ def build():
 
 def inspection():
     steps = [('Pick a day', 'Choose any weekday or Saturday that suits you.'), ('We confirm', 'Our team calls or WhatsApps you to confirm the time and meeting point.'),
-             ('Walk the land', 'See the layout, the access road and hold the documents — completely free.'), ('Secure your plot', 'Make a deposit and spread the balance on a flexible plan.')]
+             ('Walk the land', 'See the layout, the access road and hold the documents. It’s completely free.'), ('Secure your plot', 'Make a deposit and spread the balance on a flexible plan.')]
     st = ''.join(f'<div class="tg-step tg-reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in steps)
     return [
-     phero('Free inspection', 'See the land <em style="color:var(--tg-gold-2)">before you pay</em>', 'Every Nigerian deserves a safe and genuine property investment. Book a free site inspection — no payment required.', 'tg-estate-roads-green', 'Inspection'),
+     phero('Free inspection', 'See the land <em style="color:var(--tg-gold-2)">before you pay</em>', 'Every Nigerian deserves a safe and genuine property investment. Book a free site inspection with no payment required.', 'tg-estate-roads-green', 'Inspection'),
      f'''<section class="tg tg-sec tg-sec--cream"><div class="tg-wrap"><div class="tg-head"><div><span class="tg-eyebrow">How it works</span><h2 class="tg-h2">Four steps to <em>your plot</em></h2></div></div><div class="tg-steps">{st}</div></div></section>''',
      f'''<section class="tg tg-sec tg-sec--navy"><div class="tg-wrap tg-book">
 <div class="tg-reveal"><span class="tg-eyebrow">Book for inspection</span><h2 class="tg-h2" style="margin-top:14px">Reserve your <em>inspection slot</em></h2>
@@ -370,7 +375,7 @@ def inspection():
 
 def contact():
     return [
-     phero('Contact', 'Let’s talk about <em style="color:var(--tg-gold-2)">your next property</em>', 'Visit our office in Rumuigbo, call, WhatsApp or send a message — we respond quickly.', 'tg-city-growth-pin', 'Contact'),
+     phero('Contact', 'Let’s talk about <em style="color:var(--tg-gold-2)">your next property</em>', 'Visit our office in Rumuigbo, call, WhatsApp or send a message. We respond quickly.', 'tg-city-growth-pin', 'Contact'),
      f'''<section class="tg tg-sec tg-sec--cream"><div class="tg-wrap tg-grid tg-grid--3">
 <a class="tg-feat tg-reveal" href="tel:{PH1}"><span class="ic">{ic('phone')}</span><h3>Call us</h3><p>{PH1}<br>{PH2}</p></a>
 <a class="tg-feat tg-reveal" href="{wa('Hello ThankGod Properties!')}" target="_blank" rel="noopener"><span class="ic">{ic('chat')}</span><h3>WhatsApp</h3><p>Chat with our sales team on {PH2}</p></a>
@@ -428,7 +433,7 @@ if __name__ == '__main__':
     for k, v in res.items():
         body = header(v['active']) + ''.join(re.sub(r'\[\[FORM:\d+\]\]', fake_form, s) for s in v['sections']) + footer() + GLOBAL_JS
         pv=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{k}</title><style>body{{margin:0;background:#F6F2EA}}{css}</style></head><body>{body}</body></html>'
-        pv=pv.replace(U,'../../wp-assets/').replace(LOGO,'/tmp/claude-0/s/836838305031/scratchpad/logo1386.png')
+        pv=pv.replace(U,'../../wp-assets/').replace('https://thankgodproperties.com/wp-content/uploads/2024/03/DSC_6347-removebg-preview.png','/tmp/claude-0/s/836838305031/scratchpad/team1176.png').replace('https://thankgodproperties.com/wp-content/uploads/2024/04/14-e1712610923867.png','/tmp/claude-0/s/836838305031/scratchpad/team1289.png').replace('https://thankgodproperties.com/wp-content/uploads/2024/04/15-1-e1712611468816.png','/tmp/claude-0/s/836838305031/scratchpad/team1292.png').replace('https://thankgodproperties.com/wp-content/uploads/2024/04/12-e1712611127657.png','/tmp/claude-0/s/836838305031/scratchpad/team1291.png').replace('https://thankgodproperties.com/wp-content/uploads/2024/04/13-e1712611093292.png','/tmp/claude-0/s/836838305031/scratchpad/team1290.png').replace(LOGO,'/tmp/claude-0/s/836838305031/scratchpad/logo1386.png')
         open(os.path.join(OUT, 'preview', k + '.html'), 'w').write(pv)
         json.dump(v['elementor'], open(os.path.join(OUT, 'elementor', k + '.json'), 'w'))
     json.dump([container([el_html(header('') + GLOBAL_JS)], 'Header')], open(os.path.join(OUT, 'elementor', '_header.json'), 'w'))

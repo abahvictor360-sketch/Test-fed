@@ -1,4 +1,4 @@
-/* ThankGod Properties — redesign 2026. Brand: navy #000040, gold #CC9933. All rules scoped to .tg-* */
+/* ThankGod Properties - redesign 2026. Brand: navy #000040, gold #CC9933. All rules scoped to .tg-* */
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap');
 
 :root{
@@ -45,7 +45,7 @@
 .tg-btn:focus-visible,.tg a:focus-visible,.tg button:focus-visible{outline:3px solid var(--tg-gold);outline-offset:3px}
 .tg-btn:active{transform:scale(.97)}
 
-/* Liquid glass — functional layer only (nav, controls, floating chips over media) */
+/* Liquid glass - functional layer only (nav, controls, floating chips over media) */
 .tg-glass{position:relative;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.2),0 12px 40px -16px rgba(0,0,64,.35)}
 .tg-glass--clear{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -12px rgba(0,0,0,.4)}
 .tg-glass--dark{background:rgba(0,0,40,.42);border-color:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px -12px rgba(0,0,0,.5)}
@@ -225,10 +225,16 @@
 
 /* Team */
 .tg-team{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
-.tg-person{padding:26px 20px;border-radius:var(--tg-radius);background:#fff;border:1px solid var(--tg-line);text-align:center;display:grid;gap:8px;justify-items:center}
-.tg-person .av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--tg-navy);color:var(--tg-gold-2);font:500 26px/1 var(--tg-serif)}
-.tg-person b{font:600 19px/1.2 var(--tg-serif);color:var(--tg-navy)}
-.tg-person span{font-size:14px;color:var(--tg-muted)}
+.tg-person{margin:0;border-radius:var(--tg-radius);background:#fff;border:1px solid var(--tg-line);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--tg-ease),box-shadow .35s}
+.tg-person:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,64,.45)}
+.tg-person .ph{aspect-ratio:4/5;overflow:hidden;background:var(--tg-cream-2)}
+.tg-person .ph img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s var(--tg-ease)}
+.tg-person:hover .ph img{transform:scale(1.04)}
+.tg-person--cut .ph{background:radial-gradient(120% 80% at 50% 100%,#1A1470 0%,var(--tg-navy) 70%);display:flex;align-items:flex-end;justify-content:center}
+.tg-person--cut .ph img{object-fit:contain;object-position:center bottom;width:92%;height:94%}
+.tg-person figcaption{padding:16px 16px 18px;display:grid;gap:4px;text-align:center}
+.tg-person b{font:600 18px/1.2 var(--tg-serif);color:var(--tg-navy)}
+.tg-person span{font-size:13.5px;color:var(--tg-muted)}
 
 /* CTA strip */
 .tg-cta{position:relative;border-radius:36px;overflow:hidden;min-height:440px;display:flex;align-items:center;color:#fff}

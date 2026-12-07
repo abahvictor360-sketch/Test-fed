@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>home</title><style>body{margin:0;background:#F6F2EA}/* ThankGod Properties — redesign 2026. Brand: navy #000040, gold #CC9933. All rules scoped to .tg-* */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>home</title><style>body{margin:0;background:#F6F2EA}/* ThankGod Properties - redesign 2026. Brand: navy #000040, gold #CC9933. All rules scoped to .tg-* */
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap');
 
 :root{
@@ -45,7 +45,7 @@
 .tg-btn:focus-visible,.tg a:focus-visible,.tg button:focus-visible{outline:3px solid var(--tg-gold);outline-offset:3px}
 .tg-btn:active{transform:scale(.97)}
 
-/* Liquid glass — functional layer only (nav, controls, floating chips over media) */
+/* Liquid glass - functional layer only (nav, controls, floating chips over media) */
 .tg-glass{position:relative;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.2),0 12px 40px -16px rgba(0,0,64,.35)}
 .tg-glass--clear{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -12px rgba(0,0,0,.4)}
 .tg-glass--dark{background:rgba(0,0,40,.42);border-color:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px -12px rgba(0,0,0,.5)}
@@ -225,10 +225,16 @@
 
 /* Team */
 .tg-team{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
-.tg-person{padding:26px 20px;border-radius:var(--tg-radius);background:#fff;border:1px solid var(--tg-line);text-align:center;display:grid;gap:8px;justify-items:center}
-.tg-person .av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--tg-navy);color:var(--tg-gold-2);font:500 26px/1 var(--tg-serif)}
-.tg-person b{font:600 19px/1.2 var(--tg-serif);color:var(--tg-navy)}
-.tg-person span{font-size:14px;color:var(--tg-muted)}
+.tg-person{margin:0;border-radius:var(--tg-radius);background:#fff;border:1px solid var(--tg-line);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--tg-ease),box-shadow .35s}
+.tg-person:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,64,.45)}
+.tg-person .ph{aspect-ratio:4/5;overflow:hidden;background:var(--tg-cream-2)}
+.tg-person .ph img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s var(--tg-ease)}
+.tg-person:hover .ph img{transform:scale(1.04)}
+.tg-person--cut .ph{background:radial-gradient(120% 80% at 50% 100%,#1A1470 0%,var(--tg-navy) 70%);display:flex;align-items:flex-end;justify-content:center}
+.tg-person--cut .ph img{object-fit:contain;object-position:center bottom;width:92%;height:94%}
+.tg-person figcaption{padding:16px 16px 18px;display:grid;gap:4px;text-align:center}
+.tg-person b{font:600 18px/1.2 var(--tg-serif);color:var(--tg-navy)}
+.tg-person span{font-size:13.5px;color:var(--tg-muted)}
 
 /* CTA strip */
 .tg-cta{position:relative;border-radius:36px;overflow:hidden;min-height:440px;display:flex;align-items:center;color:#fff}
@@ -323,7 +329,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
 <div class="tg-hero__copy">
  <span class="tg-eyebrow">Port Harcourt real estate</span>
  <h1 class="tg-h1">Land you can build a life on, <em>in Port Harcourt.</em></h1>
- <p class="tg-lead">Genuine plots and buy-and-build estates from ThankGod Properties Limited — trusted by over 200 families and organizations to create predictable, long-term wealth.</p>
+ <p class="tg-lead">Genuine plots and buy-and-build estates from ThankGod Properties Limited, trusted by over 200 families and organizations to create predictable, long-term wealth.</p>
  <div class="tg-hero__ctas"><a class="tg-btn tg-btn--navy" href="#tg-choose">Choose your plot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="tg-btn tg-btn--ghost" href="https://thankgodproperties.com/inspection/">Book free inspection</a></div>
 </div>
 <div class="tg-hero__media">
@@ -355,9 +361,9 @@ function draw(){var d=D[cur],o=d.opts[sel];r.querySelectorAll('.tg-tab').forEach
 r.querySelector('[data-loc]').textContent=d.kind+' \u00b7 '+d.loc;var box=r.querySelector('.tg-opts');box.innerHTML='';
 d.opts.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.className='tg-opt';b.setAttribute('role','radio');b.setAttribute('aria-checked',i===sel);
 b.innerHTML='<span class="dot"></span><span class="t"><b>'+x.t+' plot</b><span>'+d.name+'</span></span><span class="p">'+f(x.p)+'</span>';b.onclick=function(){sel=i;draw()};box.appendChild(b)});
-var im=r.querySelector('[data-img]');im.src=sel?d.img:d.alt;im.alt=d.name+', '+d.loc;r.querySelector('[data-kind]').textContent=d.kind;r.querySelector('[data-name]').textContent=d.name+' \u2014 '+o.t;
+var im=r.querySelector('[data-img]');im.src=sel?d.img:d.alt;im.alt=d.name+', '+d.loc;r.querySelector('[data-kind]').textContent=d.kind;r.querySelector('[data-name]').textContent=d.name+': '+o.t;
 r.querySelector('[data-price]').textContent=f(o.p);r.querySelector('[data-type]').textContent=o.t;r.querySelector('[data-l2]').textContent=d.loc;
-r.querySelector('[data-wa]').href='https://wa.me/2349036573256?text='+encodeURIComponent('Hello ThankGod Properties, I am interested in a '+o.t+' plot at '+d.name+' ('+d.loc+') \u2013 '+f(o.p)+'. Is it available?');}
+r.querySelector('[data-wa]').href='https://wa.me/2349036573256?text='+encodeURIComponent('Hello ThankGod Properties, I am interested in a '+o.t+' plot at '+d.name+' ('+d.loc+') for '+f(o.p)+'. Is it available?');}
 r.addEventListener('click',function(e){var t=e.target.closest('.tg-tab');if(t){cur=t.dataset.id;sel=0;draw()}});draw();})();</script>
 </section><section class="tg tg-sec tg-sec--cream"><div class="tg-wrap">
 <div class="tg-head"><div><span class="tg-eyebrow">Buy and build</span><h2 class="tg-h2">Homes our clients <em>are building</em></h2></div>
@@ -422,12 +428,12 @@ r.addEventListener('click',function(e){var t=e.target.closest('.tg-tab');if(t){c
 </article></div>
 <div style="text-align:center;margin-top:40px"><a class="tg-btn tg-btn--ghost" href="https://thankgodproperties.com/properties/">View all properties <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></div></section><section class="tg tg-sec tg-sec--navy"><div class="tg-wrap">
 <div class="tg-head"><div><span class="tg-eyebrow">Why ThankGod Properties</span><h2 class="tg-h2">What every plot <em>comes with</em></h2></div>
-<p class="tg-lead">Four things we settle before you pay a kobo — so the land you see online is the land you get.</p></div>
-<div class="tg-grid tg-grid--4"><div class="tg-feat tg-reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></span><h3>Verified documents</h3><p>Every plot comes with genuine, verifiable documents — you hold them in your hands at inspection.</p></div><div class="tg-feat tg-reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 8 5"/><path d="m16 5 4 14"/><path d="M12 6v2"/><path d="M12 11v2"/><path d="M12 16v2"/></svg></span><h3>Accessible, dry land</h3><p>Dry ground with access roads, in locations that are developing fast. No swamp, no surprises.</p></div><div class="tg-feat tg-reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>No government issues</h3><p>We only sell land free from government acquisition and family disputes.</p></div><div class="tg-feat tg-reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><h3>Flexible payment</h3><p>Make a deposit and spread the balance — clients have completed payment over three months.</p></div></div></div></section><section class="tg tg-sec tg-sec--cream"><div class="tg-wrap tg-split">
+<p class="tg-lead">Four things we settle before you pay a kobo, so the land you see online is the land you get.</p></div>
+<div class="tg-grid tg-grid--4"><div class="tg-feat tg-reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></span><h3>Verified documents</h3><p>Every plot comes with genuine, verifiable documents. You hold them in your hands at inspection.</p></div><div class="tg-feat tg-reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 8 5"/><path d="m16 5 4 14"/><path d="M12 6v2"/><path d="M12 11v2"/><path d="M12 16v2"/></svg></span><h3>Accessible, dry land</h3><p>Dry ground with access roads, in locations that are developing fast. No swamp, no surprises.</p></div><div class="tg-feat tg-reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>No government issues</h3><p>We only sell land free from government acquisition and family disputes.</p></div><div class="tg-feat tg-reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><h3>Flexible payment</h3><p>Make a deposit and spread the balance. Clients have completed payment over three months.</p></div></div></div></section><section class="tg tg-sec tg-sec--cream"><div class="tg-wrap tg-split">
 <div class="tg-split__media tg-reveal"><div class="main"><img src="../../wp-assets/tg-handshake-keys.webp" alt="Handing over keys to a new home owner" loading="lazy"></div><div class="float"><img src="../../wp-assets/tg-land-pin-plot.webp" alt="Marked plot of land" loading="lazy"></div></div>
 <div class="tg-split__copy tg-reveal"><span class="tg-eyebrow">Who we are</span><h2 class="tg-h2">We can be <em>trusted.</em></h2>
 <p class="tg-quote">“This is the first time I’m seeing land that actually matches what they posted online.”</p>
-<p style="color:var(--tg-muted)">ThankGod Properties Limited is a trusted real estate company in the city of Port Harcourt. Our vision is to help families and organizations create predictable and sustainable wealth through real estate investment — and we keep meeting and exceeding the expectations of our clients.</p>
+<p style="color:var(--tg-muted)">ThankGod Properties Limited is a trusted real estate company in the city of Port Harcourt. Our vision is to help families and organizations create predictable and sustainable wealth through real estate investment, and we keep meeting and exceeding the expectations of our clients.</p>
 <div class="tg-stats"><div class="tg-stat"><b>200+</b><span>Families satisfied</span></div><div class="tg-stat"><b>9</b><span>Active estates</span></div><div class="tg-stat"><b>3 mo</b><span>Payment spread</span></div></div>
 <div><a class="tg-btn tg-btn--navy" href="https://thankgodproperties.com/about-us/">More about us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></div></div></section><section class="tg tg-sec tg-sec--paper"><div class="tg-wrap"><div class="tg-band tg-reveal">
 <div style="display:grid;gap:20px"><span class="tg-eyebrow">Land banking</span><h2 class="tg-h2">Secure land today. <em>Watch it grow.</em></h2>
@@ -435,13 +441,13 @@ r.addEventListener('click',function(e){var t=e.target.closest('.tg-tab');if(t){c
 <div class="tg-hero__ctas"><a class="tg-btn tg-btn--gold" href="https://thankgodproperties.com/land-banking/">Explore land banking <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></div>
 <img src="../../wp-assets/tg-land-cube-cutout.webp" alt="Plot of fertile land" loading="lazy"></div></div></section><section class="tg tg-sec tg-sec--navy" id="tg-book"><div class="tg-wrap tg-book">
 <div class="tg-reveal"><span class="tg-eyebrow">Book a site visit</span><h2 class="tg-h2" style="margin-top:14px">See the land <em>before you pay.</em></h2>
-<p class="tg-lead" style="margin-top:16px">Tell us which estate you’d like to see. We reply on WhatsApp to confirm your inspection day — it’s completely free.</p>
+<p class="tg-lead" style="margin-top:16px">Tell us which estate you’d like to see. We reply on WhatsApp to confirm your inspection day. It’s completely free.</p>
 <div class="tg-info"><div><small>Call or WhatsApp</small><p><a href="tel:09151145941">09151145941</a> · <a href="tel:09036573256">09036573256</a></p></div>
 <div><small>Email</small><a href="mailto:info@thankgodproperties.com">info@thankgodproperties.com</a></div><div><small>Office</small><p>2nd Floor Deo-Gratias Plaza, 26 Psychiatric Hospital Road, beside Christ Embassy Church, Rumuigbo, Port Harcourt</p></div></div></div>
 <div class="tg-formcard tg-reveal"><h3>Request an inspection</h3><p>Takes 30 seconds. Opens WhatsApp with your details filled in.</p>
 <form class="tg-form" onsubmit="event.preventDefault();var f=this;var m='Hello ThankGod Properties, I would like to book an inspection.%0AName: '+encodeURIComponent(f.n.value)+'%0AEstate: '+encodeURIComponent(f.e.value)+'%0APreferred day: '+encodeURIComponent(f.d.value);window.open('https://wa.me/2349036573256?text='+m,'_blank');">
 <label>Full name<input name="n" required autocomplete="name" placeholder="Your name"></label>
-<div class="row"><label>Estate<select name="e"><option>Campus Layout – Elele, Etche</option><option>Hallel Estate Extension – Ipo / Abara</option><option>Hallel Estate Phase 2 – Abara, Etche</option><option>Uptown Layout – Eliozu</option><option>Bryan's Court – Egbelu, Rumuekini</option><option>Aviva Residence – Off East-West Road, Aluu</option><option>Imperial Haven – Aluu Road, Rumuekini</option><option>Noble Wood Residence – Isiokpo</option><option>Crestview Residence – Igwuruta</option></select></label>
+<div class="row"><label>Estate<select name="e"><option>Campus Layout, Elele, Etche</option><option>Hallel Estate Extension, Ipo / Abara</option><option>Hallel Estate Phase 2, Abara, Etche</option><option>Uptown Layout, Eliozu</option><option>Bryan's Court, Egbelu, Rumuekini</option><option>Aviva Residence, Off East-West Road, Aluu</option><option>Imperial Haven, Aluu Road, Rumuekini</option><option>Noble Wood Residence, Isiokpo</option><option>Crestview Residence, Igwuruta</option></select></label>
 <label>Preferred day<select name="d"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option selected>Saturday</option></select></label></div>
 <button class="tg-btn tg-btn--navy" type="submit" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Send on WhatsApp</button></form></div>
 </div></section><footer class="tg tg-footer">

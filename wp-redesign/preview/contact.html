@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>contact</title><style>body{margin:0;background:#F6F2EA}/* ThankGod Properties — redesign 2026. Brand: navy #000040, gold #CC9933. All rules scoped to .tg-* */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>contact</title><style>body{margin:0;background:#F6F2EA}/* ThankGod Properties - redesign 2026. Brand: navy #000040, gold #CC9933. All rules scoped to .tg-* */
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap');
 
 :root{
@@ -45,7 +45,7 @@
 .tg-btn:focus-visible,.tg a:focus-visible,.tg button:focus-visible{outline:3px solid var(--tg-gold);outline-offset:3px}
 .tg-btn:active{transform:scale(.97)}
 
-/* Liquid glass — functional layer only (nav, controls, floating chips over media) */
+/* Liquid glass - functional layer only (nav, controls, floating chips over media) */
 .tg-glass{position:relative;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.2),0 12px 40px -16px rgba(0,0,64,.35)}
 .tg-glass--clear{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -12px rgba(0,0,0,.4)}
 .tg-glass--dark{background:rgba(0,0,40,.42);border-color:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px -12px rgba(0,0,0,.5)}
@@ -225,10 +225,16 @@
 
 /* Team */
 .tg-team{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
-.tg-person{padding:26px 20px;border-radius:var(--tg-radius);background:#fff;border:1px solid var(--tg-line);text-align:center;display:grid;gap:8px;justify-items:center}
-.tg-person .av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--tg-navy);color:var(--tg-gold-2);font:500 26px/1 var(--tg-serif)}
-.tg-person b{font:600 19px/1.2 var(--tg-serif);color:var(--tg-navy)}
-.tg-person span{font-size:14px;color:var(--tg-muted)}
+.tg-person{margin:0;border-radius:var(--tg-radius);background:#fff;border:1px solid var(--tg-line);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--tg-ease),box-shadow .35s}
+.tg-person:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,64,.45)}
+.tg-person .ph{aspect-ratio:4/5;overflow:hidden;background:var(--tg-cream-2)}
+.tg-person .ph img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s var(--tg-ease)}
+.tg-person:hover .ph img{transform:scale(1.04)}
+.tg-person--cut .ph{background:radial-gradient(120% 80% at 50% 100%,#1A1470 0%,var(--tg-navy) 70%);display:flex;align-items:flex-end;justify-content:center}
+.tg-person--cut .ph img{object-fit:contain;object-position:center bottom;width:92%;height:94%}
+.tg-person figcaption{padding:16px 16px 18px;display:grid;gap:4px;text-align:center}
+.tg-person b{font:600 18px/1.2 var(--tg-serif);color:var(--tg-navy)}
+.tg-person span{font-size:13.5px;color:var(--tg-muted)}
 
 /* CTA strip */
 .tg-cta{position:relative;border-radius:36px;overflow:hidden;min-height:440px;display:flex;align-items:center;color:#fff}
@@ -320,7 +326,7 @@ body.tg-page .site-content .ast-container{max-width:none;padding:0}
   <a class="tg-btn tg-btn--navy" style="margin-top:8px;justify-content:center;color:#fff" href="https://thankgodproperties.com/inspection/">Book inspection</a>
 </div>
 </div><section class="tg tg-phero"><img src="../../wp-assets/tg-city-growth-pin.webp" alt="" fetchpriority="high">
-<div class="tg-wrap"><p class="tg-crumbs"><a href="https://thankgodproperties.com/">Home</a> / Contact</p><span class="tg-eyebrow">Contact</span><h1 class="tg-h1" style="max-width:16ch">Let’s talk about <em style="color:var(--tg-gold-2)">your next property</em></h1><p class="tg-lead">Visit our office in Rumuigbo, call, WhatsApp or send a message — we respond quickly.</p></div></section><section class="tg tg-sec tg-sec--cream"><div class="tg-wrap tg-grid tg-grid--3">
+<div class="tg-wrap"><p class="tg-crumbs"><a href="https://thankgodproperties.com/">Home</a> / Contact</p><span class="tg-eyebrow">Contact</span><h1 class="tg-h1" style="max-width:16ch">Let’s talk about <em style="color:var(--tg-gold-2)">your next property</em></h1><p class="tg-lead">Visit our office in Rumuigbo, call, WhatsApp or send a message. We respond quickly.</p></div></section><section class="tg tg-sec tg-sec--cream"><div class="tg-wrap tg-grid tg-grid--3">
 <a class="tg-feat tg-reveal" href="tel:09151145941"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><h3>Call us</h3><p>09151145941<br>09036573256</p></a>
 <a class="tg-feat tg-reveal" href="https://wa.me/2349036573256?text=Hello%20ThankGod%20Properties%21" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h3>WhatsApp</h3><p>Chat with our sales team on 09036573256</p></a>
 <a class="tg-feat tg-reveal" href="mailto:info@thankgodproperties.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><h3>Email</h3><p>info@thankgodproperties.com</p></a>
