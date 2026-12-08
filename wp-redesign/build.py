@@ -99,7 +99,7 @@ document.querySelectorAll('[data-tg-cat]').forEach(function(c){c.style.display=(
 var q=new URLSearchParams(location.search);if(q.get('loc')||q.get('type')||q.get('budget')){var go=function(){var L=(q.get('loc')||'').toLowerCase(),T=q.get('type')||'',B=(q.get('budget')||'').split('-'),mn=+B[0]||0,mx=B[1]?+B[1]:Infinity,n=0;
 var cs=document.querySelectorAll('article[data-tg-cat][data-min]');if(!cs.length)return;cs.forEach(function(c){var ok=(!T||c.dataset.tgCat===T)&&(!L||c.dataset.loc.indexOf(L)>-1)&&(+c.dataset.min<=mx&&+c.dataset.max>=mn);c.style.display=ok?'':'none';if(ok)n++;});
 var g=cs[0].parentNode,m=document.getElementById('tg-res');if(!m){m=document.createElement('p');m.id='tg-res';m.className='tg-res';g.parentNode.insertBefore(m,g);}
-m.innerHTML=n?('Showing '+n+' estate'+(n>1?'s':'')+' that match your search. <a href="'+location.pathname+'">Show all</a>'):('No estate matches that search yet. <a href="'+location.pathname+'">Show all properties</a> or call 09036573256.');
+m.innerHTML=n?('Showing '+n+' estate'+(n>1?'s that match':' that matches')+' your search. <a href="'+location.pathname+'">Show all</a>'):('No estate matches that search yet. <a href="'+location.pathname+'">Show all properties</a> or call 09036573256.');
 g.scrollIntoView({behavior:'smooth',block:'start'});};if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);}
 })();
 </script>'''
@@ -395,8 +395,8 @@ def contact():
 </div></section>''',
      f'''<section class="tg tg-sec tg-sec--paper" style="padding-top:0;background:var(--tg-cream)"><div class="tg-wrap tg-book">
 <div class="tg-formcard tg-reveal" style="box-shadow:var(--tg-shadow)"><h3>Send us a message</h3><p>Fill the form below and we’ll get back to you.</p>[[FORM:173]]</div>
-<div class="tg-reveal" style="display:grid;gap:18px"><iframe class="tg-map" title="ThankGod Properties office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={urllib.parse.quote('Deo-Gratias Plaza, 26 Psychiatric Hospital Road, Rumuigbo, Port Harcourt')}&output=embed"></iframe>
-<div class="tg-feat"><span class="ic">{ic('pin')}</span><h3>Our office</h3><p>{ADDR}</p></div></div>
+<div class="tg-reveal" style="display:grid;gap:18px"><iframe class="tg-map" title="ThankGod Properties office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={urllib.parse.quote(MAPQ)}&z=17&output=embed"></iframe>
+<div class="tg-feat"><span class="ic">{ic('pin')}</span><h3>Our office</h3><p>{ADDR}</p><p><a class="tg-link" href="https://www.google.com/maps/search/?api=1&query={urllib.parse.quote(MAPQ)}" target="_blank" rel="noopener">Get directions on Google Maps</a></p></div></div>
 </div></section>''',
     ]
 
@@ -574,6 +574,7 @@ def hallel():
      cta('Inspect Hallel Estate for free', 'Walk the layout, see the access road and hold the documents before you pay.', 'tg-palm-estate-roads'),
     ]
 
+MAPQ='2nd Floor Deo-Gratias Plaza, 26 Psychiatric Hospital Road, beside Christ Embassy Church, Rumuigbo, Port Harcourt'
 PAGES = {'home': (home, 'home', 432), 'about': (about, 'about', 14), 'properties': (properties, 'properties', 433),
          'land': (land, 'land', 1481), 'build': (build, 'build', 1483), 'inspection': (inspection, 'inspection', 982), 'contact': (contact, 'contact', 435),
          'faq': (faq, '', 434), 'agents': (agents, 'about', 18), 'land-sales': (land_sales, '', 1656), 'training': (training, '', 158),

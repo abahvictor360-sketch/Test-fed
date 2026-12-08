@@ -591,3 +591,7 @@ body:has(.tg-header):has(.tg-lp) #content{padding-top:0!important}
   .tg-faq__item summary{padding:16px 18px;font-size:16px}
   .tg-faq__a{padding:0 18px 18px}
 }
+
+/* Map directions link */
+.tg .tg-link{color:var(--tg-navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tg .tg-link:hover{color:#7A5812}

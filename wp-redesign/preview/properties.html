@@ -591,6 +591,10 @@ body:has(.tg-header):has(.tg-lp) #content{padding-top:0!important}
   .tg-faq__item summary{padding:16px 18px;font-size:16px}
   .tg-faq__a{padding:0 18px 18px}
 }
+
+/* Map directions link */
+.tg .tg-link{color:var(--tg-navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tg .tg-link:hover{color:#7A5812}
 </style></head><body><div class="tg tg-header">
 <nav class="tg-nav tg-glass" aria-label="Main">
   <a class="tg-nav__logo" href="https://thankgodproperties.com/" aria-label="ThankGod Properties home"><img src="/tmp/claude-0/s/836838305031/scratchpad/logo1386.png" alt="ThankGod Properties Limited" width="776" height="163"></a>
@@ -748,7 +752,7 @@ document.querySelectorAll('[data-tg-cat]').forEach(function(c){c.style.display=(
 var q=new URLSearchParams(location.search);if(q.get('loc')||q.get('type')||q.get('budget')){var go=function(){var L=(q.get('loc')||'').toLowerCase(),T=q.get('type')||'',B=(q.get('budget')||'').split('-'),mn=+B[0]||0,mx=B[1]?+B[1]:Infinity,n=0;
 var cs=document.querySelectorAll('article[data-tg-cat][data-min]');if(!cs.length)return;cs.forEach(function(c){var ok=(!T||c.dataset.tgCat===T)&&(!L||c.dataset.loc.indexOf(L)>-1)&&(+c.dataset.min<=mx&&+c.dataset.max>=mn);c.style.display=ok?'':'none';if(ok)n++;});
 var g=cs[0].parentNode,m=document.getElementById('tg-res');if(!m){m=document.createElement('p');m.id='tg-res';m.className='tg-res';g.parentNode.insertBefore(m,g);}
-m.innerHTML=n?('Showing '+n+' estate'+(n>1?'s':'')+' that match your search. <a href="'+location.pathname+'">Show all</a>'):('No estate matches that search yet. <a href="'+location.pathname+'">Show all properties</a> or call 09036573256.');
+m.innerHTML=n?('Showing '+n+' estate'+(n>1?'s that match':' that matches')+' your search. <a href="'+location.pathname+'">Show all</a>'):('No estate matches that search yet. <a href="'+location.pathname+'">Show all properties</a> or call 09036573256.');
 g.scrollIntoView({behavior:'smooth',block:'start'});};if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);}
 })();
 </script></body></html>
