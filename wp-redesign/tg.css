@@ -508,3 +508,7 @@ body:has(.tg-header),body:has(.tg-header) html{overflow-x:clip}
 .tg-formcard .wpforms-required-label{color:#B3261E!important}
 .tg-formcard .wpforms-error,.tg-formcard label.wpforms-error{color:#B3261E!important}
 .tg-formcard .wpforms-confirmation-container-full{color:var(--tg-ink)!important;background:#EAF5EC!important;border-color:#2E7D32!important}
+/* Header glass: near-solid so menu links stay readable over dark photos and scrolled content */
+.tg-header .tg-nav.tg-glass,.tg-header .tg-nav{background:rgba(250,248,243,.92)!important;border-color:rgba(0,0,64,.08)!important;box-shadow:0 10px 30px -14px rgba(0,0,40,.35),inset 0 1px 0 rgba(255,255,255,.9)!important}
+.tg-header .tg-nav a:not(.tg-btn){color:var(--tg-navy)!important;font-weight:600}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tg-header .tg-nav{background:#FAF8F3!important}}
