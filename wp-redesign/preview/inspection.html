@@ -515,6 +515,82 @@ body:has(.tg-header),body:has(.tg-header) html{overflow-x:clip}
 /* Pages not yet redesigned: leave room under the floating header */
 body:has(.tg-header):not(:has(.tg-hero2,.tg-phero)) #content{padding-top:112px}
 @media (max-width:640px){body:has(.tg-header):not(:has(.tg-hero2,.tg-phero)) #content{padding-top:104px}}
+/* ===== Round 2 components: landing hero, story, FAQ, learn list, prices, gallery ===== */
+.tg-lp{background:var(--tg-cream);padding:150px 0 88px;position:relative;overflow:hidden}
+.tg-lp::before{content:"";position:absolute;width:640px;height:640px;right:-180px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(204,153,51,.18),transparent 65%)}
+.tg-lp--navy{background:linear-gradient(135deg,#000040 0%,#0B0B5C 60%,#1A1470 100%);color:#E9E9F5}
+.tg-lp--navy h1{color:#fff}.tg-lp--navy .tg-lead{color:#DCDDEE}
+.tg-lp--navy .tg-h1 em:not(#tg-x){color:var(--tg-gold-2)}
+.tg-lp__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+.tg-lp__grid>*{min-width:0}
+.tg-lp__grid>div:first-child{display:grid;gap:22px;justify-items:start}
+.tg-lp__h{font-size:clamp(38px,5vw,66px)!important;max-width:15ch}
+.tg-lp__video{border-radius:28px;overflow:hidden;background:var(--tg-navy);box-shadow:0 40px 80px -40px rgba(0,0,40,.55);aspect-ratio:16/10}
+.tg-lp__video video,.tg-lp__video iframe{width:100%;height:100%;display:block;border:0;object-fit:cover;background:#000}
+.tg-pill--dark{background:rgba(255,255,255,.12)!important;color:#FFE2A0!important}
+.tg-pill svg{width:15px;height:15px}
+.tg-story{display:grid;gap:56px;max-width:1080px}
+.tg-story__quote{margin:0 auto;max-width:30ch;text-align:center;font:500 clamp(26px,3.4vw,42px)/1.2 var(--tg-serif);color:var(--tg-navy);letter-spacing:-.02em}
+.tg-story__quote cite{display:block;margin-top:16px;font:600 14px/1.4 var(--tg-sans);letter-spacing:.08em;text-transform:uppercase;color:#7A5812;font-style:normal}
+.tg-story__step{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.tg-story__step:nth-of-type(even) .tg-story__ph{order:2}
+.tg-story__ph{border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:var(--tg-cream-2);box-shadow:var(--tg-shadow)}
+.tg-story__ph img{width:100%;height:100%;object-fit:cover}
+.tg-story__tx{display:grid;gap:14px}
+.tg-story__n{font:600 14px/1 var(--tg-sans);letter-spacing:.14em;color:#7A5812}
+.tg-story__tx h3{font-size:clamp(26px,3vw,36px)}
+.tg-story__tx p{color:var(--tg-muted);font-size:18px}
+.tg-story__tx p.q{font:italic 500 21px/1.45 var(--tg-serif);color:var(--tg-navy);border-left:3px solid var(--tg-gold);padding-left:18px}
+.tg-story__cta{text-align:center}
+.tg-lp__photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tg-lp__photos img{width:100%;height:100%;object-fit:cover;border-radius:20px;aspect-ratio:3/4}
+.tg-lp__photos img:first-child{grid-row:span 2;aspect-ratio:auto}
+.tg-faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.tg-faq>*{min-width:0}
+.tg-faq__side{display:grid;gap:18px;position:sticky;top:130px}
+.tg-faq__list{display:grid;gap:12px}
+.tg-faq__item{background:#fff;border:1px solid var(--tg-line);border-radius:18px;transition:box-shadow .3s}
+.tg-faq__item[open]{box-shadow:var(--tg-shadow)}
+.tg-faq__item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font:600 17px/1.35 var(--tg-sans);color:var(--tg-navy)}
+.tg-faq__item summary::-webkit-details-marker{display:none}
+.tg-faq__item summary:focus-visible{outline:2px solid var(--tg-gold);outline-offset:2px;border-radius:18px}
+.tg-faq__item summary i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--tg-cream-2);position:relative}
+.tg-faq__item summary i::before,.tg-faq__item summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--tg-navy);transform:translate(-50%,-50%);transition:transform .3s}
+.tg-faq__item summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.tg-faq__item[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.tg-faq__a{padding:0 22px 22px;color:var(--tg-muted);font-size:16.5px}
+.tg-faq__a a{color:var(--tg-navy)!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+.tg-learn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tg-learn li{display:flex;gap:16px;align-items:flex-start;background:var(--tg-cream);border-radius:20px;padding:24px}
+.tg-learn .ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--tg-navy);color:var(--tg-gold-2);display:grid;place-items:center}
+.tg-learn .ic svg{width:22px;height:22px}
+.tg-learn p{color:var(--tg-ink);font-size:17px}
+.tg-price{background:#fff;border-radius:24px;padding:30px;display:grid;gap:14px;box-shadow:var(--tg-shadow);border:1px solid var(--tg-line)}
+.tg-price h3{font-size:28px}
+.tg-price__row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--tg-line);font-size:16px;color:var(--tg-muted)}
+.tg-price__row b{color:var(--tg-navy);font-size:20px}
+.tg-price .tg-btn{margin-top:6px;justify-self:start}
+.tg-gal4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tg-gal4 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+body:has(.tg-header):has(.tg-lp) #content{padding-top:0!important}
+@media (max-width:1024px){
+  .tg-lp{padding:124px 0 64px}
+  .tg-lp__grid,.tg-faq,.tg-story__step{grid-template-columns:1fr;gap:32px}
+  .tg-story__step:nth-of-type(even) .tg-story__ph{order:0}
+  .tg-story__ph{aspect-ratio:4/3}
+  .tg-faq__side{position:static}
+  .tg-gal4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .tg-lp{padding:112px 0 52px}
+  .tg-lp__grid>div:first-child .tg-hero__ctas{width:100%}
+  .tg-learn{grid-template-columns:1fr}
+  .tg-learn li{padding:18px}
+  .tg-story{gap:40px}
+  .tg-price{padding:22px}
+  .tg-faq__item summary{padding:16px 18px;font-size:16px}
+  .tg-faq__a{padding:0 18px 18px}
+}
 </style></head><body><div class="tg tg-header">
 <nav class="tg-nav tg-glass" aria-label="Main">
   <a class="tg-nav__logo" href="https://thankgodproperties.com/" aria-label="ThankGod Properties home"><img src="/tmp/claude-0/s/836838305031/scratchpad/logo1386.png" alt="ThankGod Properties Limited" width="776" height="163"></a>

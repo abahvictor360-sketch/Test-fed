@@ -400,8 +400,184 @@ def contact():
 </div></section>''',
     ]
 
+
+# ---------- REMAINING PAGES (2026-12 round 2) ----------
+def wpimg(i): return f'[[WPIMG:{i}]]'
+HALLEL_WA = 'https://wa.me/message/6W3LHOUE5VAWF1'
+TEAM = [('Samuel ThankGod Uchena', 'Chief Executive Officer', 'team-samuel-thankgod-uchena', True),
+        ('Onyinyechi Wilson', 'Admin', 'team-onyinyechi-wilson', False),
+        ('Oluchi Love Ibe', 'Secretary / Accountant', 'team-oluchi-love-ibe', False),
+        ('Adebayo Williams', 'Logistics Officer', 'team-adebayo-williams', False),
+        ('Dupe Precious Adewusi', 'Marketing Officer', 'team-dupe-precious-adewusi', False)]
+def team_grid():
+    return ''.join(f'<figure class="tg-person tg-reveal{" tg-person--cut" if cut else ""}"><div class="ph"><img src="{img(f)}" alt="{n}, {r} at ThankGod Properties" loading="lazy" width="600" height="580"></div><figcaption><b>{n}</b><span>{r}</span></figcaption></figure>' for n, r, f, cut in TEAM)
+
+def faq_list(items):
+    return ''.join(f'<details class="tg-faq__item"{" open" if i == 0 else ""}><summary><span>{q}</span><i aria-hidden="true"></i></summary><div class="tg-faq__a">{a}</div></details>' for i, (q, a) in enumerate(items))
+
+FAQ_GENERAL = [
+ ('Is the site inspection really free?', f'Yes. Inspections are completely free and you don’t pay anything to see the land. Pick any weekday or Saturday and we confirm the time and meeting point by call or WhatsApp. <a href="{SITE}/inspection/">Book an inspection</a>.'),
+ ('What documents come with my plot?', 'Every plot comes with genuine, verifiable documents, and you can hold them in your hands at inspection. For Hallel Estate, you get a Deed of Conveyance and a registered Survey Plan.'),
+ ('Is the land free from government acquisition?', 'Yes. We only sell land that is free from government acquisition, adverse claims and family disputes.'),
+ ('Can I pay in instalments?', 'Yes. Make a deposit and spread the balance on a flexible plan. Many clients have completed payment over three months. Our office confirms the exact plan for each estate.'),
+ ('What happens after I make a deposit?', 'You receive your receipt, and our team walks you through allocation of your plot. Once payment is complete, you can start building.'),
+ ('Can I resell my plot later?', 'Yes. You can resell your plot. A letter of notice of transfer of ownership is sent to us so we can record the new owner.'),
+ ('What is the difference between land banking and buy and build?', f'<b>Land banking</b> means buying high-value land in fast-developing areas to hold as an investment. <b>Buy and build</b> plots are in locations ready for immediate development, so you can start building your home. <a href="{SITE}/properties/">Compare all estates</a>.'),
+ ('What is the difference between Classic and Premium plots?', f'Each estate has a Classic and a Premium price on our current price list. Our office explains what each option includes for the estate you choose. See prices on <a href="{SITE}/land-banking/">Land banking</a> and <a href="{SITE}/buy-and-build/">Buy and build</a>.'),
+ ('Where are your estates?', 'Our estates are in and around Port Harcourt, Rivers State: Elele and Abara in Etche, Ipo/Abara, Eliozu, Egbelu and Rumuekini, Aluu, Isiokpo and Igwuruta.'),
+ ('Where is your office?', f'{ADDR}. You are welcome to visit, or call {PH1} / {PH2}.'),
+]
+
+def faq():
+    return [
+     phero('FAQ', 'Questions, <em style="color:var(--tg-gold-2)">answered</em>', 'Straight answers about inspections, documents, payment plans and owning land with ThankGod Properties.', 'tg-handshake-keys', 'FAQ'),
+     f'''<section class="tg tg-sec tg-sec--cream"><div class="tg-wrap tg-faq">
+<div class="tg-faq__side tg-reveal"><span class="tg-eyebrow">Frequently asked</span><h2 class="tg-h2">Everything you need <em>before you buy</em></h2>
+<p class="tg-lead">Can’t find your answer? Our team replies quickly on WhatsApp.</p>
+<div class="tg-hero__ctas"><a class="tg-btn tg-btn--navy" href="{wa('Hello ThankGod Properties, I have a question.')}" target="_blank" rel="noopener">{ic('chat')} Ask on WhatsApp</a><a class="tg-btn tg-btn--ghost" href="tel:{PH1}">{ic('phone')} Call us</a></div></div>
+<div class="tg-faq__list tg-reveal">{faq_list(FAQ_GENERAL)}</div></div></section>''',
+     cta('Still deciding? Come and see the land', 'Free inspection, every week. Hold the documents, walk the layout, then decide.', 'tg-blueprint-sunset'),
+    ]
+
+def agents():
+    return [
+     phero('Our team', 'The people <em style="color:var(--tg-gold-2)">behind every plot</em>', 'Meet the ThankGod Properties team. We guide you from your first inspection to your allocation.', 'tg-handshake-keys', 'Our team'),
+     f'''<section class="tg tg-sec tg-sec--cream"><div class="tg-wrap"><div class="tg-head"><div><span class="tg-eyebrow">Meet the team</span><h2 class="tg-h2">Here to help you <em>own with confidence</em></h2></div>
+<p class="tg-lead">One team handles your enquiry, your inspection and your documents, so you always know who to call.</p></div><div class="tg-team">{team_grid()}</div></div></section>''',
+     f'''<section class="tg tg-sec tg-sec--paper"><div class="tg-wrap tg-grid tg-grid--3">
+<a class="tg-feat tg-reveal" href="tel:{PH1}"><span class="ic">{ic('phone')}</span><h3>Call the office</h3><p>{PH1}<br>{PH2}</p></a>
+<a class="tg-feat tg-reveal" href="{wa('Hello ThankGod Properties!')}" target="_blank" rel="noopener"><span class="ic">{ic('chat')}</span><h3>WhatsApp our sales team</h3><p>Chat with us on {PH2}</p></a>
+<a class="tg-feat tg-reveal" href="{SITE}/contact/"><span class="ic">{ic('pin')}</span><h3>Visit us</h3><p>{ADDR}</p></a>
+</div></section>''',
+     cta('Walk the land with our team', 'Free inspection, every week. Hold the documents, walk the layout, then decide.', 'tg-estate-roads-green'),
+    ]
+
+def story_step(n, title, text, image, alt):
+    return f'<article class="tg-story__step tg-reveal"><div class="tg-story__ph"><img src="{wpimg(image)}" alt="{alt}" loading="lazy"></div><div class="tg-story__tx"><span class="tg-story__n">{n}</span><h3>{title}</h3>{text}</div></article>'
+
+def land_sales():
+    SC = f'{SITE}/sales-contact/'
+    btn = f'<a class="tg-btn tg-btn--gold" href="{SC}">Contact us now {ARROW}</a>'
+    return [
+     f'''<section class="tg tg-lp"><div class="tg-wrap tg-lp__grid">
+<div class="tg-reveal"><span class="tg-pill">{ic('shield')} A true client story</span>
+<h1 class="tg-h1 tg-lp__h">How Chukwuemeka lost <em>₦8.5M</em> to a fake land agent</h1>
+<p class="tg-lead">The mistake he made, and what you can learn from it before you buy land in Nigeria.</p>
+<div class="tg-hero__ctas">{btn}<a class="tg-btn tg-btn--ghost" href="{SITE}/inspection/">{ic('cal')} Book free inspection</a></div></div>
+<div class="tg-lp__video tg-reveal"><video controls playsinline preload="metadata" poster="{wpimg(1690)}"><source src="https://thankgodproperties.com/wp-content/uploads/2025/07/ADS-VIDEO.mp4" type="video/mp4"></video></div>
+</div></section>''',
+     f'''<section class="tg tg-sec tg-sec--paper"><div class="tg-wrap tg-story">
+<blockquote class="tg-story__quote tg-reveal">“I almost gave up on buying land in Nigeria… until I found this place.”<cite>Mr. Chukwuemeka, at his inspection</cite></blockquote>
+{story_step('01', 'He came in tired and unsure', '<p>He came for the inspection looking tired and uninterested. When we asked what was wrong, he said:</p><p class="q">“I’ve paid for land twice in the past and lost everything. One was government land, the other one had no access. I told myself I’d never buy land again.”</p>', 1691, 'Clients arriving for a land inspection')}
+{story_step('02', 'Then he saw the land for himself', '<p>He walked around and saw the layout. He held the documents in his hands. Then he looked up with a smile and said:</p><p class="q">“This is the first time I’m seeing land that actually matches what they posted online.”</p>', 1692, 'ThankGod Properties staff showing the land layout')}
+{story_step('03', 'He paid on a plan that suited him', '<p>He made a deposit 7 days later and spread the remaining payment over a 3 month period.</p><p>He has completed his payment, and we’ve successfully allocated his plot to him.</p>', 1695, 'A client receiving a SOLD sign after buying a plot')}
+<div class="tg-story__cta tg-reveal">{btn}</div>
+</div></section>''',
+     f'''<section class="tg tg-sec tg-sec--navy"><div class="tg-wrap tg-split">
+<div class="tg-split__copy tg-reveal"><span class="tg-eyebrow">Why I’m sharing this</span><h2 class="tg-h2">You might be where <em>he was</em></h2>
+<p class="tg-lead">You might be afraid of investing in real estate because of a past experience. You might have given up on property investment after one bad deal.</p>
+<p class="tg-lead">But there is still land with real value, in a location that’s developing fast: dry ground, with all the necessary documents, an access road and no government problems.</p>
+<div class="tg-hero__ctas">{btn}</div></div>
+<div class="tg-lp__photos tg-reveal"><img src="{wpimg(1698)}" alt="Clients walking an estate access road" loading="lazy"><img src="{wpimg(1694)}" alt="Inspection team on site" loading="lazy"><img src="{wpimg(1699)}" alt="A ThankGod Properties officer on a plot" loading="lazy"></div>
+</div></section>''',
+     features(),
+     f'''<section class="tg tg-sec tg-sec--paper"><div class="tg-wrap"><div class="tg-band tg-reveal">
+<div style="display:grid;gap:18px"><span class="tg-eyebrow">Free inspection</span><h2 class="tg-h2">See it before you <em>pay a kobo</em></h2>
+<p style="color:#E9E9F5">You don’t pay anything for the inspection. It’s completely free, because we believe every Nigerian deserves a safe and genuine property investment. Slots fill up every week, so book yours early.</p>
+<div class="tg-hero__ctas"><a class="tg-btn tg-btn--gold" href="{SC}">Contact us now {ARROW}</a><a class="tg-btn tg-btn--glass" href="{wa('Hello ThankGod Properties, I would like to book a free inspection.')}" target="_blank" rel="noopener">{ic('chat')} WhatsApp us</a></div></div>
+<img src="{wpimg(1697)}" alt="Clients inspecting a plot" loading="lazy" style="border-radius:24px;aspect-ratio:4/5;object-fit:cover;filter:none">
+</div></div></section>''',
+    ]
+
+def training():
+    learn = ['Hidden strategies to sell real estate properties over and over again, even if you have no contact of anyone influential.',
+             'How to position yourself in the top 10% of realtors to close big deals.',
+             'Proven ways to network and build relationships with high-net-worth individuals without begging anyone for an appointment.',
+             'Age-long secrets to close deals consistently and improve your conversion rate by up to 20%.']
+    li = ''.join(f'<li class="tg-reveal"><span class="ic">{ic("key")}</span><p>{t}</p></li>' for t in learn)
+    return [
+     f'''<section class="tg tg-lp tg-lp--navy"><div class="tg-wrap tg-lp__grid">
+<div class="tg-reveal"><span class="tg-pill tg-pill--dark">{ic('sprout')} Free realtor mentorship</span>
+<h1 class="tg-h1 tg-lp__h">Revealed: real estate <em>millionaire secrets</em></h1>
+<p class="tg-lead">Master proven, age-long strategies to sell real estate consistently, even if you’re frustrated and about to give up on real estate marketing.</p>
+<div class="tg-hero__ctas"><a class="tg-btn tg-btn--gold" href="#tg-register">Register free {ARROW}</a><a class="tg-btn tg-btn--glass" href="{wa('Hello, I would like to join the free real estate mentorship.')}" target="_blank" rel="noopener">{ic('chat')} WhatsApp us</a></div></div>
+<div class="tg-lp__video tg-reveal"><iframe src="https://www.youtube-nocookie.com/embed/iqannyJprQU" title="Real estate mentorship by Samuel ThankGod Uchena" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div></section>''',
+     f'''<section class="tg tg-sec tg-sec--cream"><div class="tg-wrap tg-split">
+<div class="tg-split__media tg-reveal"><div class="main tg-person--cut" style="display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(120% 80% at 50% 100%,#1A1470 0%,var(--tg-navy) 70%)"><img src="{img('team-samuel-thankgod-uchena')}" alt="Samuel ThankGod Uchena, MD/CEO of ThankGod Properties" loading="lazy" style="object-fit:contain;object-position:center bottom;height:94%"></div></div>
+<div class="tg-split__copy tg-reveal"><span class="tg-eyebrow">Your mentor</span><h2 class="tg-h2">Are you tired of <em>struggling financially?</em></h2>
+<p style="color:var(--tg-muted)">What if you could start making ₦5M to ₦10M from real estate, right from your home?</p>
+<p style="color:var(--tg-muted)">I’m <b style="color:var(--tg-navy)">Samuel ThankGod Uchena</b>, MD/CEO of ThankGod Properties Ltd, and I’m mentoring 30 serious individuals for free.</p>
+<p style="color:var(--tg-muted)">No experience? No problem. No capital? Still not a barrier. If you have a phone and a strong desire to succeed, I’ll show you how to turn that into a real estate income.</p></div>
+</div></section>''',
+     f'''<section class="tg tg-sec tg-sec--paper"><div class="tg-wrap"><div class="tg-head"><div><span class="tg-eyebrow">What you’ll learn</span><h2 class="tg-h2">Four skills that <em>close deals</em></h2></div></div><ul class="tg-learn">{li}</ul></div></section>''',
+     f'''<section class="tg tg-sec tg-sec--navy" id="tg-register"><div class="tg-wrap tg-book">
+<div class="tg-reveal"><span class="tg-eyebrow">Limited spots</span><h2 class="tg-h2" style="margin-top:14px">Register now <em>for free</em></h2>
+<p class="tg-lead" style="margin-top:16px">Fill the form to secure your spot. Spots are limited and they go fast.</p>
+<div class="tg-info"><div><small>Questions? Call or WhatsApp</small><p><a href="tel:{PH1}">{PH1}</a> · <a href="tel:{PH2}">{PH2}</a></p></div></div></div>
+<div class="tg-formcard tg-reveal"><h3>Secure your spot</h3><p>Fields marked * are required.</p>[[FORM:1644]]</div></div></section>''',
+    ]
+
+def sales_contact():
+    return [
+     phero('Talk to sales', 'Let’s find <em style="color:var(--tg-gold-2)">your plot</em>', 'Leave your details and our sales team will call you back, or reach us right away on WhatsApp.', 'tg-land-pins-dusk', 'Sales contact'),
+     f'''<section class="tg tg-sec tg-sec--cream"><div class="tg-wrap tg-book">
+<div class="tg-formcard tg-reveal" style="box-shadow:var(--tg-shadow)"><h3>Request a call back</h3><p>Fields marked * are required.</p>[[FORM:1718]]</div>
+<div class="tg-reveal" style="display:grid;gap:18px;align-content:start">
+<a class="tg-feat" href="{wa('Hello ThankGod Properties, I would like to know more about your land.')}" target="_blank" rel="noopener"><span class="ic">{ic('chat')}</span><h3>Prefer WhatsApp?</h3><p>Chat with our sales team now on {PH2}.</p></a>
+<a class="tg-feat" href="tel:{PH1}"><span class="ic">{ic('phone')}</span><h3>Call us</h3><p>{PH1}<br>{PH2}</p></a>
+<a class="tg-feat" href="{SITE}/inspection/"><span class="ic">{ic('cal')}</span><h3>Book a free inspection</h3><p>See the land and hold the documents before you pay.</p></a>
+</div></div></section>''',
+     features(navy=True),
+    ]
+
+HALLEL_FAQ = [
+ ('Where is Hallel Estate located?', 'Hallel Estate is in Ipo/Abara, Rivers State. Hallel Estate Phase 2 is in Abara, Etche.'),
+ ('What title does Hallel Estate have?', 'Hallel Estate has a Deed of Conveyance and a Survey Plan.'),
+ ('Are there any encumbrances on the land?', 'No. It is 100% free from adverse encumbrances.'),
+ ('What do I get after my initial deposit?', 'You get your receipt and allocation.'),
+ ('When can I start building?', 'After completing payment, you can start construction immediately.'),
+ ('Can I resell my plot?', 'Yes. You can resell your plot in Hallel Estate. A letter of notice of transfer of ownership is sent to us to record the new owner.'),
+]
+
+def hallel():
+    why = [('trend', 'Good return on investment', 'Put your money to work. Imagine what this plot will be worth in 5, 10 or 20 years: a strong investment for your children and grandchildren.'),
+           ('pin', 'Exceptional landmarks', 'About 10 minutes from the international terminal of Port Harcourt Airport, close to the new campus of Rivers State University, Stella Maris University and Tecel Polytechnic, and near the ring road project.'),
+           ('doc', 'Title documents', 'You get a registered Survey Plan and a Deed of Conveyance after completing payment on your plot.'),
+           ('shield', 'Buy with peace of mind', 'Free from every known government acquisition or interest and adverse claims, with no community wahala.'),
+           ('home', 'Generous 465 sqm plots', 'Each plot measures 465 square metres, room for a family home with space to grow.'),
+           ('wallet', 'Flexible payment', 'Make a deposit and spread the balance. Our office confirms the plan that suits you.')]
+    w = ''.join(f'<div class="tg-feat tg-reveal"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i, t, d in why)
+    tiers = [e for e in LAND if e['id'] in ('hallel-ext', 'hallel-2')]
+    prices = ''.join(f'''<article class="tg-price tg-reveal"><span class="tg-eyebrow">{e["loc"]}</span><h3>{e["name"]}</h3>
+<div class="tg-price__row"><span>Classic plot</span><b>{naira_full(e["classic"])}</b></div><div class="tg-price__row"><span>Premium plot</span><b>{naira_full(e["premium"])}</b></div>
+<a class="tg-btn tg-btn--navy" href="{wa("Hello ThankGod Properties, I am interested in " + e["name"] + ".")}" target="_blank" rel="noopener">{ic('chat')} Enquire on WhatsApp</a></article>''' for e in tiers)
+    gal = ''.join(f'<img src="{wpimg(i)}" alt="Clients inspecting Hallel Estate" loading="lazy">' for i in (22, 24, 26, 28))
+    return [
+     f'''<section class="tg tg-lp"><div class="tg-wrap tg-lp__grid">
+<div class="tg-reveal"><span class="tg-pill">{ic('pin')} Ipo/Abara, Rivers State</span>
+<h1 class="tg-h1 tg-lp__h">Own a plot in <em>Hallel Estate</em></h1>
+<p class="tg-lead">An amazing opportunity to own land in the budding Ipo/Abara community, minutes from Port Harcourt Airport, with title documents and flexible payment.</p>
+<div class="tg-hero__ctas"><a class="tg-btn tg-btn--gold" href="{HALLEL_WA}" target="_blank" rel="noopener">Secure your plot now {ARROW}</a><a class="tg-btn tg-btn--ghost" href="tel:{PH1}">{ic('phone')} {PH1}</a></div></div>
+<div class="tg-lp__video tg-reveal"><video controls playsinline preload="metadata" poster="{wpimg(24)}"><source src="https://thankgodproperties.com/wp-content/uploads/2024/01/Untitled-video-Made-with-Clipchamp.mp4" type="video/mp4"></video></div>
+</div></section>''',
+     f'''<section class="tg tg-sec tg-sec--paper"><div class="tg-wrap"><div class="tg-head"><div><span class="tg-eyebrow">Why Hallel Estate</span><h2 class="tg-h2">Why you should take <em>a look</em></h2></div></div><div class="tg-grid tg-grid--3">{w}</div></div></section>''',
+     f'''<section class="tg tg-sec tg-sec--cream"><div class="tg-wrap"><div class="tg-head"><div><span class="tg-eyebrow">Current price list</span><h2 class="tg-h2">Hallel plots <em>and prices</em></h2></div>
+<p class="tg-lead">Prices from our current price list. Our office confirms availability and your payment plan before you pay.</p></div><div class="tg-grid tg-grid--2">{prices}</div></div></section>''',
+     f'''<section class="tg tg-sec tg-sec--paper"><div class="tg-wrap"><div class="tg-head"><div><span class="tg-eyebrow">On site</span><h2 class="tg-h2">Clients at <em>Hallel Estate</em></h2></div>
+<p class="tg-lead">At ThankGod Properties, we do real estate better. Over 200 families can say our word is our bond.</p></div><div class="tg-gal4">{gal}</div></div></section>''',
+     f'''<section class="tg tg-sec tg-sec--cream"><div class="tg-wrap tg-faq">
+<div class="tg-faq__side tg-reveal"><span class="tg-eyebrow">Hallel Estate FAQ</span><h2 class="tg-h2">Questions <em>buyers ask</em></h2>
+<p class="tg-lead">Speak to our dedicated consultants for inspection and payment details.</p>
+<div class="tg-hero__ctas"><a class="tg-btn tg-btn--navy" href="{HALLEL_WA}" target="_blank" rel="noopener">{ic('chat')} Chat on WhatsApp</a></div></div>
+<div class="tg-faq__list tg-reveal">{faq_list(HALLEL_FAQ)}</div></div></section>''',
+     cta('Inspect Hallel Estate for free', 'Walk the layout, see the access road and hold the documents before you pay.', 'tg-palm-estate-roads'),
+    ]
+
 PAGES = {'home': (home, 'home', 432), 'about': (about, 'about', 14), 'properties': (properties, 'properties', 433),
-         'land': (land, 'land', 1481), 'build': (build, 'build', 1483), 'inspection': (inspection, 'inspection', 982), 'contact': (contact, 'contact', 435)}
+         'land': (land, 'land', 1481), 'build': (build, 'build', 1483), 'inspection': (inspection, 'inspection', 982), 'contact': (contact, 'contact', 435),
+         'faq': (faq, '', 434), 'agents': (agents, 'about', 18), 'land-sales': (land_sales, '', 1656), 'training': (training, '', 158),
+         'sales-contact': (sales_contact, 'contact', 1725), 'hallel': (hallel, 'properties', 7)}
 
 # ---------- Elementor ----------
 def rid(): return ''.join(random.choice('0123456789abcdef') for _ in range(7))
@@ -446,6 +622,7 @@ if __name__ == '__main__':
         body = header(v['active']) + ''.join(re.sub(r'\[\[FORM:\d+\]\]', fake_form, s) for s in v['sections']) + footer() + GLOBAL_JS
         pv=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{k}</title><style>body{{margin:0;background:#F6F2EA}}{css}</style></head><body>{body}</body></html>'
         pv=pv.replace(U,'../../wp-assets/').replace('https://thankgodproperties.com/wp-content/uploads/2024/03/DSC_6347-removebg-preview.png','/tmp/claude-0/s/836838305031/scratchpad/team1176.png').replace('https://thankgodproperties.com/wp-content/uploads/2024/04/14-e1712610923867.png','/tmp/claude-0/s/836838305031/scratchpad/team1289.png').replace('https://thankgodproperties.com/wp-content/uploads/2024/04/15-1-e1712611468816.png','/tmp/claude-0/s/836838305031/scratchpad/team1292.png').replace('https://thankgodproperties.com/wp-content/uploads/2024/04/12-e1712611127657.png','/tmp/claude-0/s/836838305031/scratchpad/team1291.png').replace('https://thankgodproperties.com/wp-content/uploads/2024/04/13-e1712611093292.png','/tmp/claude-0/s/836838305031/scratchpad/team1290.png').replace(LOGO,'/tmp/claude-0/s/836838305031/scratchpad/logo1386.png')
+        pv=re.sub(r'\[\[WPIMG:(\d+)\]\]',r'/tmp/claude-0/s/836838305031/scratchpad/thumbs/\1.jpg',pv)
         open(os.path.join(OUT, 'preview', k + '.html'), 'w').write(pv)
         json.dump(v['elementor'], open(os.path.join(OUT, 'elementor', k + '.json'), 'w'))
     json.dump([container([el_html(header('') + GLOBAL_JS)], 'Header')], open(os.path.join(OUT, 'elementor', '_header.json'), 'w'))
