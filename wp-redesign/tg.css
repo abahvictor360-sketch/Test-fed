@@ -595,3 +595,9 @@ body:has(.tg-header):has(.tg-lp) #content{padding-top:0!important}
 /* Map directions link */
 .tg .tg-link{color:var(--tg-navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .tg .tg-link:hover{color:#7A5812}
+
+/* Hover readability: stop the theme's button:hover{color:#fff} from blanking our buttons */
+.tg .tg-tab:hover,.tg button.tg-tab:hover,.tg .tg-tab:focus-visible{background:rgba(0,0,64,.08)!important;color:var(--tg-navy)!important}
+.tg .tg-tab[aria-selected="true"],.tg .tg-tab[aria-selected="true"]:hover,.tg .tg-tab[aria-selected="true"]:focus-visible{background:var(--tg-navy)!important;color:#fff!important}
+.tg .tg-tab:hover svg{fill:none}
+.tg .wpforms-submit:hover,.tg .wpforms-submit:focus,.tg-formcard button[type=submit]:hover{background:var(--tg-navy-2)!important;color:#fff!important}
