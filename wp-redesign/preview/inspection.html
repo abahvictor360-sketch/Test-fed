@@ -477,6 +477,37 @@ body:has(.tg-header),body:has(.tg-header) html{overflow-x:clip}
 /* Footer wordmark: scale with the screen so it never clips */
 .tg .tg-footer__big{font-size:clamp(34px,9.6vw,138px)!important;white-space:nowrap;overflow:hidden;line-height:1.05}
 @media (max-width:1024px){.tg .tg-footer__big{font-size:9.6vw!important}}
+/* ===== Readability (WCAG AA contrast) ===== */
+/* Gold accent words: deep gold on light backgrounds, bright gold on dark ones */
+.tg .tg-h1 em:not(#tg-x),.tg .tg-h2 em:not(#tg-x),.tg .tg-h3 em:not(#tg-x){color:#7A5812}
+.tg-sec--navy em:not(#tg-x),.tg-band em:not(#tg-x),.tg-cta em:not(#tg-x),.tg-phero em:not(#tg-x),.tg-footer em:not(#tg-x){color:var(--tg-gold-2)!important}
+/* Eyebrow labels on dark panels and photos */
+.tg .tg-eyebrow{color:#7A5812}
+.tg-band .tg-eyebrow:not(#tg-x),.tg-cta .tg-eyebrow:not(#tg-x),.tg-phero .tg-eyebrow:not(#tg-x),.tg-sec--navy .tg-eyebrow:not(#tg-x){color:#F0C96E}
+.tg .tg-pill{color:#6B4C0F;background:rgba(204,153,51,.2)}
+/* Page-top banners: darker scrim behind all text, white breadcrumbs, soft text shadow */
+.tg-phero:not(#tg-x)::after{background-image:linear-gradient(180deg,rgba(0,0,40,.68) 0%,rgba(0,0,40,.62) 45%,rgba(0,0,40,.9) 100%)!important}
+.tg-phero .tg-crumbs,.tg-phero .tg-crumbs a{color:#fff!important}
+.tg-phero .tg-wrap > *{text-shadow:0 1px 14px rgba(0,0,30,.55)}
+.tg-phero .tg-lead{color:#F1F1FA!important}
+/* Photo call-to-action cards (Inspection banner, Land banking / Buy and build tiles) */
+.tg-cta:not(#tg-x)::after{background-image:linear-gradient(90deg,rgba(0,0,40,.94) 0%,rgba(0,0,40,.82) 55%,rgba(0,0,40,.6) 100%)!important}
+@media (max-width:1024px){.tg-cta:not(#tg-x)::after{background-image:linear-gradient(180deg,rgba(0,0,40,.88) 0%,rgba(0,0,40,.82) 60%,rgba(0,0,40,.9) 100%)!important}}
+.tg-cta .tg-cta__in > *{text-shadow:0 1px 12px rgba(0,0,30,.5)}
+.tg-cta p{color:#F1F1FA!important}
+/* Home hero (desktop): widen the cream fade behind the headline */
+@media (min-width:1025px){.e-con .tg-hero2__bg::after,.tg-hero2__bg:not(#tg-x)::after{background-image:linear-gradient(90deg,var(--tg-cream) 0%,rgba(246,242,234,.96) 22%,rgba(246,242,234,.7) 36%,rgba(246,242,234,0) 54%),linear-gradient(0deg,rgba(0,0,40,.16),rgba(0,0,40,0) 35%)!important}}
+/* Muted body text a touch darker */
+.tg{--tg-muted:#4E5168}
+.tg-phero .tg-eyebrow:not(#tg-x){color:#FFE2A0}
+/* Forms: readable labels, inputs and placeholders (includes WPForms) */
+.tg input::placeholder,.tg textarea::placeholder{color:#5E6178;opacity:1}
+.tg-formcard .wpforms-field-label,.tg-formcard label{color:var(--tg-ink)!important}
+.tg-formcard .wpforms-field-sublabel,.tg-formcard .wpforms-field-description{color:#4E5168!important}
+.tg-formcard input,.tg-formcard select,.tg-formcard textarea{color:var(--tg-ink)!important}
+.tg-formcard .wpforms-required-label{color:#B3261E!important}
+.tg-formcard .wpforms-error,.tg-formcard label.wpforms-error{color:#B3261E!important}
+.tg-formcard .wpforms-confirmation-container-full{color:var(--tg-ink)!important;background:#EAF5EC!important;border-color:#2E7D32!important}
 </style></head><body><div class="tg tg-header">
 <nav class="tg-nav tg-glass" aria-label="Main">
   <a class="tg-nav__logo" href="https://thankgodproperties.com/" aria-label="ThankGod Properties home"><img src="/tmp/claude-0/s/836838305031/scratchpad/logo1386.png" alt="ThankGod Properties Limited" width="776" height="163"></a>
